@@ -86,9 +86,9 @@
   },
   "tickets": {
     "title": "Bilet türleri",
-    "intro": "Her bilet türünün kendi fiyatı ve bilet sayısı vardır.",
+    "intro": "Burada adetle satılan biletleri oluşturabilirsin. Numaralı koltuklar için Oturma düzeni bölümünde bilet fiyatını gir ve geçerli olduğu bölümleri seç.",
     "empty": "Henüz bilet türü yok.",
-    "addTitle": "Bilet türü ekle",
+    "addTitle": "Adetle satılan bilet ekle",
     "editTitle": "Düzenle: {name}",
     "name": "Ad",
     "nameHint": "Örneğin Yetişkin, Öğrenci veya Destekçi.",
@@ -114,7 +114,9 @@
     "previewNotice": "Önizleme · Giriş için geçersizdir",
     "venuePending": "Mekân daha sonra açıklanacaktır",
     "ageGroup": "İndirimli yaş grubu",
-    "ageGroupHint": "Yaş indirimi için indirimli fiyattan bir bilet türü ekleyin ve kimlerin yararlanabileceğini belirtin. Örneğin: “7–15 yaş” veya “65+”."
+    "ageGroupHint": "Yaş indirimi için indirimli fiyattan bir bilet türü ekleyin ve kimlerin yararlanabileceğini belirtin. Örneğin: “7–15 yaş” veya “65+”.",
+    "manageSeating": "Koltuk fiyatlarını yönet",
+    "seatedSold": "Numaralı koltuk · {sold} satıldı"
   },
   "publish": {
     "title": "Yayınlama",
@@ -217,5 +219,25 @@
     "failed": "Tasarım kaydedilemedi. Lütfen tekrar deneyin.",
     "preview": "Tasarım önizlemesi",
     "pdfHint": "Kaydettikten sonra PDF’yi görmek için bilet türünün yanındaki Bileti önizle seçeneğine tıklayın."
+  },
+  "guide": {
+    "title": "Etkinlik kurulum rehberi ve örnek satın alma",
+    "details": "Etkinlik bilgilerini gir",
+    "detailsHint": "Başlığı, tarihi ve başlangıç saatini girip taslağı kaydet.",
+    "venue": "Mekânı seç",
+    "venueHint": "Numaralı koltuklar için etkinlik mekânını seç. Çevrimiçi etkinliklerde çevrimiçi seçeneğini işaretle.",
+    "fares": "Bilet satışını ayarla",
+    "faresHint": "Adetle satış için Biletler bölümünde fiyat ve kapasite gir. Numaralı koltuklar için Oturma düzeni bölümünde planı etkinliğe ekle ve satışa açacağın her bölüme fiyat tanımla.",
+    "publish": "Kontrol et ve yayınla",
+    "publishHint": "Yayın kontrol listesini gözden geçir. Hazır olduğunda etkinliği yayınlayarak sayfayı alıcılara aç.",
+    "demo": "Alıcı görünümünü dene · örnek",
+    "reserved": "Numaralı koltuk",
+    "quantity": "Adetle satış",
+    "seatHint": "Örnek bir koltuk seç. Alıcı ödeme öncesinde koltuğunu ve o koltuk için geçerli bilet türünü seçer.",
+    "quantityHint": "Ödemeye geçmeden önce almak istediğin bilet sayısını seç.",
+    "quantityLabel": "Bilet adedi",
+    "selected": "Seçilen koltuk: {seat}",
+    "pick": "A sırasından bir koltuk seç.",
+    "count": "{count} bilet seçildi"
   }
 }

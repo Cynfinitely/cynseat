@@ -27,17 +27,6 @@ export default async function EventTicketsPage({ params }: Props) {
   return (
     <>
       <h2 className="text-ink mb-3 text-lg font-semibold">{t("title")}</h2>
-      {can(ctx.role, "event.manage") && (
-        <TicketDesignEditor
-          orgSlug={orgSlug}
-          eventId={event.id}
-          initial={await getTicketDesign(getApp().db, event.id)}
-          title={
-            detail.translations.find((row) => row.locale === event.defaultLocale)?.title ??
-            event.slug
-          }
-        />
-      )}
       <TicketTypesManager
         orgSlug={orgSlug}
         eventId={event.id}
@@ -46,6 +35,7 @@ export default async function EventTicketsPage({ params }: Props) {
         disabled={!can(ctx.role, "event.manage") || event.status === "cancelled"}
         ticketTypes={detail.ticketTypes.map((type) => ({
           id: type.id,
+          seated: type.kind === "seated",
           sold: type.qtySold,
           priceLabel:
             type.priceAmount === 0
@@ -63,6 +53,17 @@ export default async function EventTicketsPage({ params }: Props) {
           },
         }))}
       />
+      {can(ctx.role, "event.manage") && (
+        <TicketDesignEditor
+          orgSlug={orgSlug}
+          eventId={event.id}
+          initial={await getTicketDesign(getApp().db, event.id)}
+          title={
+            detail.translations.find((row) => row.locale === event.defaultLocale)?.title ??
+            event.slug
+          }
+        />
+      )}
     </>
   );
 }

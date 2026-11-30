@@ -12,7 +12,7 @@ import { Card } from "@/components/ui/card";
 import { controlProps, Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { ticketTypeSchema } from "@/domain/events/schemas";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { createTicketTypeAction, removeTicketTypeAction, updateTicketTypeAction } from "./actions";
 import { useActionForm } from "./use-action-form";
 
@@ -31,6 +31,7 @@ export type TicketTypeView = {
   id: string;
   /** Price already formatted for the reader. */
   priceLabel: string;
+  seated: boolean;
   sold: number;
   values: TicketTypeValues;
 };
@@ -71,7 +72,15 @@ export function TicketTypesManager({
 
   return (
     <div className="space-y-8">
-      <p className="text-muted text-sm">{t("intro")}</p>
+      <div className="border-line bg-surface rounded-xl border p-4">
+        <p>{t("intro")}</p>
+        <Link
+          className="text-brand-700 mt-2 inline-block font-medium underline"
+          href={`/dashboard/${orgSlug}/events/${eventId}/seating`}
+        >
+          {t("manageSeating")}
+        </Link>
+      </div>
       {removal.formError ? <Alert tone="danger">{removal.formError}</Alert> : null}
 
       {ticketTypes.length === 0 ? (
@@ -103,7 +112,9 @@ export function TicketTypesManager({
                       <p className="text-muted text-sm">
                         {type.priceLabel}
                         {" · "}
-                        {t("sold", { sold: type.sold, capacity: type.values.capacity })}
+                        {type.seated
+                          ? t("seatedSold", { sold: type.sold })
+                          : t("sold", { sold: type.sold, capacity: type.values.capacity })}
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -118,15 +129,24 @@ export function TicketTypesManager({
                           <span className="sr-only"> {type.values.name}</span>
                         </a>
                       )}
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        disabled={disabled}
-                        onClick={() => setEditing(type.id)}
-                      >
-                        {t("edit")}
-                        <span className="sr-only"> {type.values.name}</span>
-                      </Button>
+                      {type.seated ? (
+                        <Link
+                          className={buttonVariants({ variant: "secondary", size: "sm" })}
+                          href={`/dashboard/${orgSlug}/events/${eventId}/seating#prices-title`}
+                        >
+                          {t("manageSeating")}
+                        </Link>
+                      ) : (
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          disabled={disabled}
+                          onClick={() => setEditing(type.id)}
+                        >
+                          {t("edit")}
+                          <span className="sr-only"> {type.values.name}</span>
+                        </Button>
+                      )}
                       <Button
                         size="sm"
                         variant="ghost"

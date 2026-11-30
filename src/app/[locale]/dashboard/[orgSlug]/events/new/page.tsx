@@ -1,3 +1,4 @@
+import { EventSetupGuide } from "@/features/events/event-setup-guide";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -24,6 +25,7 @@ export default async function NewEventPage({ params }: Props) {
     <div className="max-w-xl">
       <h1 className="text-ink text-xl font-semibold">{t("title")}</h1>
       <p className="text-muted mt-2 mb-6">{t("subtitle")}</p>
+      <EventSetupGuide />
       <CreateEventForm
         orgSlug={orgSlug}
         locale={isContentLocale(locale) ? locale : "en"}
