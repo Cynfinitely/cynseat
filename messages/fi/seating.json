@@ -75,7 +75,7 @@
     "detachConfirm": "Poistetaanko numeroidut paikat tästä tapahtumasta? Myös paikkakohtaiset lipputyypit poistetaan.",
     "locked": "Salikarttaa voi muuttaa vain, kun tapahtuma on luonnos eikä mitään ole myyty.",
     "pricesTitle": "Hinnat lohkoittain",
-    "pricesIntro": "Anna lipputyypille nimi ja hinta, valitse katsomon osat ja lisää lipputyyppi. Luo toinen lipputyyppi eri hintaa varten.",
+    "pricesIntro": "Anna hinta ja valitse katsomonosat, joissa se on voimassa. Jos tarjoat samoille paikoille sekä peruslipun että tukilipun, lisää molemmat hinnat erikseen ja valitse kummallekin sama katsomonosa.",
     "typeName": "Nimi",
     "typePrice": "Hinta ({currency})",
     "sections": "Lohkot",

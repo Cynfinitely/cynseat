@@ -75,7 +75,7 @@
     "detachConfirm": "Bu etkinlikten numaralı koltuklar kaldırılsın mı? Koltuğa bağlı bilet türleri de silinir.",
     "locked": "Oturma planı yalnızca etkinlik taslakken ve hiçbir şey satılmamışken değiştirilebilir.",
     "pricesTitle": "Bölümlere göre fiyatlar",
-    "pricesIntro": "Bilet adını ve fiyatını girin, geçerli olduğu bölümleri işaretleyip bilet türünü ekleyin. Farklı fiyat için ayrı bir bilet türü oluşturun.",
+    "pricesIntro": "Bir fiyat gir ve geçerli olduğu bölümleri seç. Aynı koltuklar için hem genel katılım hem destekçi bileti sunmak istiyorsan iki fiyatı ayrı ayrı ekle ve her ikisinde de aynı salon bölümünü seç.",
     "typeName": "Ad",
     "typePrice": "Fiyat ({currency})",
     "sections": "Bölümler",

@@ -86,9 +86,9 @@
   },
   "tickets": {
     "title": "Ticket types",
-    "intro": "Each ticket type has its own price and number of tickets.",
+    "intro": "Create quantity-only tickets here. For numbered seats, add the ticket price under Seating and select the sections where it applies.",
     "empty": "No ticket types yet.",
-    "addTitle": "Add a ticket type",
+    "addTitle": "Add a quantity-only ticket",
     "editTitle": "Edit {name}",
     "name": "Name",
     "nameHint": "For example Adult, Student or Supporter.",
@@ -114,7 +114,9 @@
     "previewNotice": "Preview only · Invalid for entry",
     "venuePending": "Venue to be confirmed",
     "ageGroup": "Discount age group",
-    "ageGroupHint": "For an age discount, add a ticket type at the reduced price and enter who qualifies, for example “Ages 7–15” or “65+”."
+    "ageGroupHint": "For an age discount, add a ticket type at the reduced price and enter who qualifies, for example “Ages 7–15” or “65+”.",
+    "manageSeating": "Manage seat prices",
+    "seatedSold": "Assigned seating · {sold} sold"
   },
   "publish": {
     "title": "Publishing",
@@ -217,5 +219,25 @@
     "failed": "Could not save the design. Please try again.",
     "preview": "Design preview",
     "pdfHint": "After saving, open Preview ticket beside a ticket type to see the complete PDF."
+  },
+  "guide": {
+    "title": "Event setup guide and buyer demo",
+    "details": "Add event details",
+    "detailsHint": "Enter the title, date and start time. Save your draft.",
+    "venue": "Choose the venue",
+    "venueHint": "Select the physical venue for numbered seats. For an online event, choose the online option.",
+    "fares": "Set up ticket sales",
+    "faresHint": "For quantity sales, add a price and capacity in Tickets. For assigned seats, open Seating, attach a map, then add a price to each section you want to sell.",
+    "publish": "Review and publish",
+    "publishHint": "Check the publication checklist. When ready, publish to open the event page to buyers.",
+    "demo": "Try the buyer view · demo",
+    "reserved": "Assigned seats",
+    "quantity": "Quantity only",
+    "seatHint": "Tap a sample seat. Buyers choose a seat and its ticket price before checkout.",
+    "quantityHint": "Choose how many tickets to buy before checkout.",
+    "quantityLabel": "Tickets",
+    "selected": "Seat {seat} selected",
+    "pick": "Choose a seat in row A.",
+    "count": "{count, plural, one {# ticket selected} other {# tickets selected}}"
   }
 }

@@ -86,9 +86,9 @@
   },
   "tickets": {
     "title": "Lipputyypit",
-    "intro": "Jokaisella lipputyypillä on oma hintansa ja lippumääränsä.",
+    "intro": "Luo tässä numeroimattomia lippuja. Lisää numeroitujen paikkojen hinnat istumapaikkojen asetuksissa ja valitse katsomonosat, joissa hinta on voimassa.",
     "empty": "Ei vielä lipputyyppejä.",
-    "addTitle": "Lisää lipputyyppi",
+    "addTitle": "Lisää numeroimaton lippu",
     "editTitle": "Muokkaa: {name}",
     "name": "Nimi",
     "nameHint": "Esimerkiksi Aikuinen, Opiskelija tai Kannattaja.",
@@ -114,7 +114,9 @@
     "previewNotice": "Esikatselu · Ei oikeuta sisäänpääsyyn",
     "venuePending": "Tapahtumapaikka vahvistetaan myöhemmin",
     "ageGroup": "Alennuksen ikäryhmä",
-    "ageGroupHint": "Lisää ikäalennukselle oma lipputyyppi alennetulla hinnalla ja ilmoita ikäryhmä, esimerkiksi ”7–15-vuotiaat” tai ”65+”."
+    "ageGroupHint": "Lisää ikäalennukselle oma lipputyyppi alennetulla hinnalla ja ilmoita ikäryhmä, esimerkiksi ”7–15-vuotiaat” tai ”65+”.",
+    "manageSeating": "Hallitse paikkojen hintoja",
+    "seatedSold": "Numeroitu paikka · myyty {sold}"
   },
   "publish": {
     "title": "Julkaisu",
@@ -217,5 +219,25 @@
     "failed": "Tallennus epäonnistui. Yritä uudelleen.",
     "preview": "Ulkoasun esikatselu",
     "pdfHint": "Näet koko PDF-lipun tallennuksen jälkeen valitsemalla lipputyypin vierestä Esikatsele lippua."
+  },
+  "guide": {
+    "title": "Tapahtuman perustamisohje ja ostajan esimerkki",
+    "details": "Täytä tapahtuman tiedot",
+    "detailsHint": "Anna nimi, päivämäärä ja alkamisaika. Tallenna luonnos.",
+    "venue": "Valitse tapahtumapaikka",
+    "venueHint": "Numeroidut paikat edellyttävät tapahtumapaikkaa. Valitse verkkotapahtumalle verkkovaihtoehto.",
+    "fares": "Määritä lipunmyynti",
+    "faresHint": "Lisää numeroimattoman lipun hinta ja määrä Liput-välilehdellä. Numeroituja paikkoja varten liitä paikkakartta ja lisää hinta jokaiselle myytävälle katsomonosalle.",
+    "publish": "Tarkista ja julkaise",
+    "publishHint": "Käy julkaisun tarkistuslista läpi. Julkaise tapahtumasivu, kun se on valmis ostajille.",
+    "demo": "Kokeile ostajan näkymää · esimerkki",
+    "reserved": "Numeroidut paikat",
+    "quantity": "Numeroimattomat liput",
+    "seatHint": "Valitse esimerkkipaikka. Ostaja valitsee paikan ja sille sopivan lipputyypin ennen maksua.",
+    "quantityHint": "Valitse lippujen määrä ennen maksua.",
+    "quantityLabel": "Lippuja",
+    "selected": "Valittu paikka: {seat}",
+    "pick": "Valitse paikka riviltä A.",
+    "count": "{count, plural, one {# lippu valittu} other {# lippua valittu}}"
   }
 }

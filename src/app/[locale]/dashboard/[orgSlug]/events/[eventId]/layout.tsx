@@ -1,3 +1,4 @@
+import { EventSetupGuide } from "@/features/events/event-setup-guide";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 import { requireOrgEvent } from "@/app/_lib/event";
@@ -50,9 +51,10 @@ export default async function EventLayout({ children, params }: Props) {
           ]}
         />
       </div>
+      <EventSetupGuide base={base} />
       <div className="grid gap-8 pt-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">{children}</div>
-        <aside>
+        <aside id="publication">
           <PublishPanel
             orgSlug={orgSlug}
             eventId={event.id}

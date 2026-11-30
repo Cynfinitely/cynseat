@@ -30,6 +30,14 @@ test("an organizer builds, publishes and cancels an event that the public can se
     await page.getByRole("link", { name: "Events", exact: true }).click();
     await expect(page.getByText("No events yet")).toBeVisible();
     await page.getByRole("link", { name: "New event" }).click();
+    const guide = page.getByText("Event setup guide and buyer demo", { exact: true });
+    await guide.click();
+    await page.getByRole("button", { name: "A2", exact: true }).click();
+    await expect(page.getByText("Seat A2 selected")).toBeVisible();
+    await page.getByRole("button", { name: "Quantity only" }).click();
+    await page.getByRole("combobox", { name: "Tickets", exact: true }).selectOption("3");
+    await expect(page.getByText("3 tickets selected")).toBeVisible();
+    await guide.click();
     await page.getByLabel("Event name").fill(titleFi);
     await page.getByLabel("Language of this text").selectOption("fi");
     await page.getByLabel("Starts").fill("2030-06-15T19:00");

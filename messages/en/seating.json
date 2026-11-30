@@ -75,7 +75,7 @@
     "detachConfirm": "Remove reserved seating from this event? Its seat-based ticket types are deleted too.",
     "locked": "The seat map can only be changed while the event is a draft with nothing sold.",
     "pricesTitle": "Prices by section",
-    "pricesIntro": "Enter a ticket name and price, tick the sections where it applies, then add the ticket type. Use another type for a different section price.",
+    "pricesIntro": "Add a price and select the sections where it applies. To offer standard and supporter tickets for the same seats, add both prices and select the same section for each.",
     "typeName": "Name",
     "typePrice": "Price ({currency})",
     "sections": "Sections",
