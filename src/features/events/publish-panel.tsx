@@ -38,6 +38,18 @@ export function PublishPanel(props: Props) {
   const [pending, setPending] = useState(false);
   const [reason, setReason] = useState("");
 
+  const base = `/dashboard/${orgSlug}/events/${eventId}`;
+  const checklistLinks = {
+    missing_title: [{ path: "", label: t("editDetails") }],
+    starts_in_past: [{ path: "", label: t("editDetails") }],
+    missing_venue: [{ path: "/venue", label: t("chooseLocation") }],
+    no_ticket_types: [
+      { path: "/tickets", label: t("addQuantity") },
+      { path: "/seating", label: t("addSeats") },
+    ],
+    payments_not_ready: [],
+    org_not_approved: [],
+  };
   async function run(action: () => ReturnType<typeof publishEventAction>, after?: () => void) {
     setPending(true);
     const done = await form.submit(async () => {
@@ -76,6 +88,19 @@ export function PublishPanel(props: Props) {
                     <span className={done ? "text-muted" : "text-ink font-medium"}>
                       {t(problem)}
                       <span className="sr-only"> ({done ? t("done") : t("todo")})</span>
+                      {!done && props.canManage && checklistLinks[problem].length > 0 && (
+                        <span className="mt-1 flex flex-wrap gap-x-3">
+                          {checklistLinks[problem].map((link) => (
+                            <Link
+                              className="text-brand-700 underline"
+                              key={link.path}
+                              href={base + link.path}
+                            >
+                              {link.label}
+                            </Link>
+                          ))}
+                        </span>
+                      )}
                     </span>
                   </li>
                 );

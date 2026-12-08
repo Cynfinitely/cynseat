@@ -140,7 +140,11 @@
     "deleteConfirm": "Bu taslak silinsin mi? Bu işlem geri alınamaz.",
     "done": "tamam",
     "todo": "yapılacak",
-    "payments_not_ready": "Kuruluşunuz ödeme alabiliyor veya tüm biletler ücretsiz"
+    "payments_not_ready": "Kuruluşunuz ödeme alabiliyor veya tüm biletler ücretsiz",
+    "editDetails": "Etkinlik bilgilerini düzenle",
+    "chooseLocation": "Etkinlik yerini belirle",
+    "addQuantity": "Adetle satılan bilet ekle",
+    "addSeats": "Numaralı koltukları ayarla"
   },
   "cover": {
     "title": "Afiş",
