@@ -218,6 +218,8 @@ export async function startCheckout(
 
     const lines = await repo.findHoldLines(tx, hold.id);
     const seats = await inventory.findHeldSeats(tx, hold.id);
+    if (input.expectedCode !== undefined && input.expectedCode !== hold.discountCode)
+      throw conflict("invalid_discount");
     const discount = hold.discountCode
       ? await activeDiscount(tx, event.id, hold.discountCode)
       : undefined;

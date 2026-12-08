@@ -23,7 +23,10 @@ export async function setCartAction(input: unknown): Promise<ActionResult> {
 export async function startCheckoutAction(input: unknown): Promise<ActionResult<{ url: string }>> {
   return runAction(checkoutSchema, input, async (data) => {
     await enforceRateLimit("checkout");
-    const started = await startCheckout(getApp(), await ensureBuyer(), data);
+    const started = await startCheckout(getApp(), await ensureBuyer(), {
+      ...data,
+      expectedCode: data.expectedCode ?? null,
+    });
     return {
       url:
         started.kind === "payment" ? started.url : `/${data.locale}/orders/${started.accessToken}`,

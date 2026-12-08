@@ -58,9 +58,16 @@ export function CheckoutForm({
     defaultValues: defaults,
   });
 
+  const normalizedCode = code.trim().toUpperCase();
+  const removingCode = Boolean(appliedCode && (!normalizedCode || normalizedCode === appliedCode));
   const onSubmit = handleSubmit(async (values) => {
     setFormError(undefined);
-    const result = await startCheckoutAction({ ...values, eventId, locale });
+    const result = await startCheckoutAction({
+      ...values,
+      eventId,
+      locale,
+      expectedCode: appliedCode,
+    });
     if (!result.ok) {
       setFormError(checkoutErrorText(result));
       router.refresh();
@@ -118,7 +125,7 @@ export function CheckoutForm({
               variant="secondary"
               disabled={busy || applying || (!code.trim() && !appliedCode)}
               onClick={async () => {
-                const remove = Boolean(appliedCode && code.trim().toUpperCase() === appliedCode);
+                const remove = removingCode;
                 setApplying(true);
                 try {
                   const r = await applyDiscountAction(
@@ -137,9 +144,7 @@ export function CheckoutForm({
                 }
               }}
             >
-              {appliedCode && code.trim().toUpperCase() === appliedCode
-                ? t("removeCode")
-                : t("applyCode")}
+              {removingCode ? t("removeCode") : t("applyCode")}
             </Button>
           </div>
           {appliedCode && (
