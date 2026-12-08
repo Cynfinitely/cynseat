@@ -22,7 +22,12 @@
     "change": "Muuta lippuja",
     "cancelled": "Maksu peruttiin. Lippusi ovat yhä varattuina, kunnes aika loppuu.",
     "free": "Ilmainen",
-    "terms": "Liput myy {organization}."
+    "terms": "Liput myy {organization}.",
+    "discount": "Alennuskoodi",
+    "applyCode": "Käytä koodia",
+    "removeCode": "Poista koodi",
+    "applied": "{code} käytössä · alennus {percent} %",
+    "invalidCode": "Anna tapahtuman voimassa oleva koodi tai poista koodi ja jatka."
   },
   "order": {
     "title": "Tilaus {reference}",
@@ -72,6 +77,7 @@
     "invalid_quantity": "Valitse kelvollinen lippumäärä.",
     "try_again": "Jokin meni vikaan. Yritä uudelleen.",
     "seats_taken": "Osa paikoista ei ole enää saatavilla.",
-    "too_many_requests": "Liian monta yritystä. Odota hetki ja yritä uudelleen."
+    "too_many_requests": "Liian monta yritystä. Odota hetki ja yritä uudelleen.",
+    "invalid_discount": "Anna tapahtuman voimassa oleva koodi tai poista koodi ja jatka."
   }
 }

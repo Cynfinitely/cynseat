@@ -85,6 +85,13 @@
       "when": 1795765597677,
       "tag": "0011_event_ticket_design",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796705123717,
+      "tag": "0012_event_offers",
+      "breakpoints": true
     }
   ]
 }

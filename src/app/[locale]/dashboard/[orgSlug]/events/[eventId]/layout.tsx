@@ -42,6 +42,9 @@ export default async function EventLayout({ children, params }: Props) {
             { href: `${base}/venue`, label: t("nav.venue") },
             { href: `${base}/tickets`, label: t("nav.tickets") },
             { href: `${base}/seating`, label: tSeating("nav") },
+            ...(can(ctx.role, "event.manage")
+              ? [{ href: base + "/offers", label: t("offers.title") }]
+              : []),
             ...(can(ctx.role, "order.view")
               ? [{ href: `${base}/orders`, label: t("nav.orders") }]
               : []),
@@ -51,7 +54,7 @@ export default async function EventLayout({ children, params }: Props) {
           ]}
         />
       </div>
-      <EventSetupGuide base={base} />
+      <EventSetupGuide base={base} manage={can(ctx.role, "event.manage")} />
       <div className="grid gap-8 pt-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0">{children}</div>
         <aside id="publication">

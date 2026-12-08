@@ -1,3 +1,11 @@
+import { and, eq, isNull } from "drizzle-orm";
+import type { z } from "zod";
+import { discountedUnit, type passSchema } from "@/domain/orders/offers";
+import { activeDiscount } from "./discounts";
+import { events, ticketTypes, eventSeats, ticketTypeSections } from "../../db/schema";
+import { authorizeOrg } from "../../authz/authorize";
+import type { OrgContext } from "../orgs/service";
+import { recordAudit } from "../audit/service";
 import { ticketLabel } from "@/domain/events/ticket-label";
 import { randomUUID } from "node:crypto";
 import { pickTranslation } from "../../../domain/events/rules";
@@ -144,8 +152,9 @@ async function fulfill(
     {
       to: order.email,
       locale,
-      template: "orderConfirmation",
+      template: order.passKind ? "eventPass" : "orderConfirmation",
       data: {
+        ...(order.passKind ? { pass: items[0]?.description ?? "" } : {}),
         name: order.buyerName,
         event: translation?.title ?? "",
         when: event
@@ -209,6 +218,12 @@ export async function startCheckout(
 
     const lines = await repo.findHoldLines(tx, hold.id);
     const seats = await inventory.findHeldSeats(tx, hold.id);
+    const discount = hold.discountCode
+      ? await activeDiscount(tx, event.id, hold.discountCode)
+      : undefined;
+    if (hold.discountCode && !discount) throw conflict("invalid_discount");
+    for (const item of [...lines, ...seats])
+      item.unitPriceAmount = discountedUnit(item.unitPriceAmount, discount?.percent ?? 0);
     const quantity = lines.reduce((sum, line) => sum + line.quantity, 0) + seats.length;
     if (quantity === 0) throw conflict("cart_expired");
     const totalAmount =
@@ -246,6 +261,8 @@ export async function startCheckout(
       locale: input.locale,
       currency: event.currency,
       totalAmount,
+      discountCode: discount?.code,
+      discountPercent: discount?.percent,
       applicationFeeAmount: direct
         ? 0
         : applicationFee(totalAmount, quantity, {
@@ -445,6 +462,7 @@ export async function cancelCheckout(
 // ---- Reading orders ----------------------------------------------------------------------
 
 export type OrderView = {
+  passKind: repo.OrderRow["passKind"];
   id: string;
   reference: string;
   status: OrderStatus;
@@ -509,6 +527,7 @@ async function viewOf(
   return {
     id: order.id,
     reference: order.publicId,
+    passKind: order.passKind,
     status: order.status,
     email: order.email,
     buyerName: order.buyerName,
@@ -636,5 +655,110 @@ export async function sendOrderLinks(
       { dedupeKey: `order-link:${order.id}:${hour}` },
     );
   }
+  await sendConfirmations(deps);
+}
+
+// Organizer-issued passes use the same order, inventory, confirmation and QR lifecycle as sales.
+export async function issuePass(
+  deps: CheckoutDeps,
+  ctx: OrgContext,
+  eventId: string,
+  input: z.infer<typeof passSchema>,
+  roleLabel: string,
+) {
+  authorizeOrg(ctx, "event.manage");
+  const orderId = input.requestId;
+  await transactionWithRetry(deps.db, async (tx) => {
+    const [event] = await tx
+      .select()
+      .from(events)
+      .where(and(eq(events.id, eventId), eq(events.organizationId, ctx.organization.id)))
+      .for("update");
+    if (!event) throw notFound("event");
+    const previous = await repo.findOrder(tx, orderId);
+    if (previous) {
+      if (
+        previous.eventId === eventId &&
+        previous.passKind === input.kind &&
+        previous.email === input.email &&
+        previous.status === "paid"
+      )
+        return;
+      throw conflict("try_again");
+    }
+    const now = deps.clock.now();
+    if (event.status !== "published" || (event.endsAt ?? event.startsAt) <= now)
+      throw conflict("not_on_sale");
+    const [type] = await tx
+      .select()
+      .from(ticketTypes)
+      .where(
+        and(
+          eq(ticketTypes.eventId, eventId),
+          eq(ticketTypes.id, input.ticketTypeId),
+          eq(ticketTypes.isActive, true),
+          isNull(ticketTypes.archivedAt),
+        ),
+      )
+      .for("update");
+    if (!type || (type.kind === "seated") !== Boolean(input.seatId)) throw conflict("sold_out");
+    if (input.seatId) {
+      const [seat] = await tx
+        .select({ id: eventSeats.id })
+        .from(eventSeats)
+        .innerJoin(
+          ticketTypeSections,
+          eq(eventSeats.eventSectionId, ticketTypeSections.eventSectionId),
+        )
+        .where(
+          and(
+            eq(eventSeats.eventId, eventId),
+            eq(eventSeats.id, input.seatId),
+            eq(ticketTypeSections.ticketTypeId, type.id),
+            eq(eventSeats.status, "available"),
+          ),
+        );
+      if (!seat) throw conflict("sold_out");
+    }
+    await repo.insertOrder(tx, {
+      id: orderId,
+      organizationId: event.organizationId,
+      eventId,
+      publicId: newOrderReference(),
+      buyerName: input.name,
+      email: input.email,
+      locale: input.locale,
+      currency: event.currency,
+      totalAmount: 0,
+      paymentProvider: "none",
+      passKind: input.kind,
+      accessTokenHash: hashAccessToken(orderAccessToken(deps.signingSecret, orderId)),
+      createdAt: now,
+      updatedAt: now,
+    });
+    await repo.insertOrderItems(tx, [
+      {
+        organizationId: event.organizationId,
+        eventId,
+        orderId,
+        ticketTypeId: type.id,
+        eventSeatId: input.seatId,
+        quantity: 1,
+        unitPriceAmount: 0,
+        lineTotalAmount: 0,
+        description: roleLabel + " · " + ticketLabel(type.name, type.ageGroup),
+      },
+    ]);
+    if ((await fulfill(deps, tx, orderId, { paymentIntentId: null })) !== "paid")
+      throw conflict("sold_out");
+    await recordAudit(tx, {
+      organizationId: event.organizationId,
+      actorUserId: ctx.actor.userId,
+      entityType: "order",
+      entityId: orderId,
+      action: "pass.issued",
+      data: { kind: input.kind, eventId },
+    });
+  });
   await sendConfirmations(deps);
 }

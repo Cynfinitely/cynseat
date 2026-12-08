@@ -5,8 +5,9 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 
-export function EventSetupGuide({ base }: { base?: string }) {
+export function EventSetupGuide({ base, manage = true }: { base?: string; manage?: boolean }) {
   const t = useTranslations("events.guide");
+  const offers = useTranslations("events.offers");
   const [seated, setSeated] = useState(true);
   const [seat, setSeat] = useState("");
   const [quantity, setQuantity] = useState("1");
@@ -15,6 +16,7 @@ export function EventSetupGuide({ base }: { base?: string }) {
     { title: t("venue"), body: t("venueHint"), path: "/venue" },
     { title: t("fares"), body: t("faresHint"), path: seated ? "/seating" : "/tickets" },
     { title: t("publish"), body: t("publishHint"), path: "#publication" },
+    ...(manage ? [{ title: offers("title"), body: offers("guide"), path: "/offers" }] : []),
   ];
   return (
     <details className="border-line bg-surface my-4 rounded-xl border p-4">

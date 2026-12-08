@@ -22,7 +22,12 @@
     "change": "Biletleri değiştir",
     "cancelled": "Ödeme iptal edildi. Süre dolana kadar biletleriniz ayrılmış durumda.",
     "free": "Ücretsiz",
-    "terms": "Biletler {organization} tarafından satılmaktadır."
+    "terms": "Biletler {organization} tarafından satılmaktadır.",
+    "discount": "İndirim kodu",
+    "applyCode": "Kodu uygula",
+    "removeCode": "Kodu kaldır",
+    "applied": "{code} uygulandı · %{percent} indirim",
+    "invalidCode": "Geçerli bir etkinlik kodu gir veya devam etmek için kodu kaldır."
   },
   "order": {
     "title": "Sipariş {reference}",
@@ -72,6 +77,7 @@
     "invalid_quantity": "Geçerli bir bilet sayısı seçin.",
     "try_again": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
     "seats_taken": "Bu koltukların bazıları artık müsait değil.",
-    "too_many_requests": "Çok fazla deneme yapıldı. Lütfen bir dakika bekleyip tekrar deneyin."
+    "too_many_requests": "Çok fazla deneme yapıldı. Lütfen bir dakika bekleyip tekrar deneyin.",
+    "invalid_discount": "Geçerli bir etkinlik kodu gir veya devam etmek için kodu kaldır."
   }
 }

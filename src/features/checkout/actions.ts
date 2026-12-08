@@ -4,10 +4,11 @@ import { z } from "zod";
 import { runAction, type ActionResult } from "@/app/_lib/action";
 import { ensureBuyer, getBuyer } from "@/app/_lib/buyer";
 import { enforceRateLimit } from "@/app/_lib/rate-limit";
+import { codeName } from "@/domain/orders/offers";
 import { cartSchema, checkoutSchema } from "@/domain/orders/schemas";
 import { getApp } from "@/server";
 import { cancelCheckout, startCheckout } from "@/server/modules/checkout/service";
-import { setCart } from "@/server/modules/inventory/service";
+import { setCart, applyCartCode } from "@/server/modules/inventory/service";
 
 /** Reserves the chosen tickets for this browser. */
 export async function setCartAction(input: unknown): Promise<ActionResult> {
@@ -37,4 +38,15 @@ export async function cancelCheckoutAction(eventId: unknown): Promise<ActionResu
     if (buyer) await cancelCheckout(getApp(), buyer, id);
     return undefined;
   });
+}
+
+export async function applyDiscountAction(eventId: string, code: string | null) {
+  return runAction(
+    z.object({ eventId: z.uuid(), code: codeName.nullable() }),
+    { eventId, code },
+    async (data) => {
+      await enforceRateLimit("checkout");
+      await applyCartCode(getApp(), await ensureBuyer(), data.eventId, data.code);
+    },
+  );
 }

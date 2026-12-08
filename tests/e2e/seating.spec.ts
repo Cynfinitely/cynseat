@@ -107,6 +107,23 @@ test("an organizer draws a seat map and buyers choose their seats", async ({ bro
     .getByRole("link", { name: "View public page" })
     .getAttribute("href"))!;
 
+  await test.step("issue a crew pass and create a checkout discount", async () => {
+    await page.goto(eventUrl + "/offers");
+    await page.getByLabel("Pass role").selectOption("worker");
+    await page.getByLabel("Choose a seat").selectOption({ label: "Stalls · row B · seat 4" });
+    await page.getByLabel("Pass holder’s name").fill("Ali Crew");
+    await page.getByLabel("Recipient email").fill("crew-" + id + "@example.com");
+    await page.getByRole("button", { name: "Issue and email pass" }).click();
+    const pdf = page.getByRole("link", { name: "Download printable QR pass" });
+    await expect(pdf).toBeVisible();
+    const download = await page.request.get((await pdf.getAttribute("href"))!);
+    expect(download.headers()["content-type"]).toBe("application/pdf");
+    await page.getByLabel(/^Code \(/).fill("COMMUNITY25");
+    await page.getByLabel("Discount (%)").fill("25");
+    await page.getByRole("button", { name: "Create code" }).click();
+    await expect(page.getByText("Code created.")).toBeVisible();
+    await noViolations(page);
+  });
   const ada = await (await browser.newContext()).newPage();
   const ben = await (await browser.newContext()).newPage();
 
@@ -171,7 +188,9 @@ test("an organizer draws a seat map and buyers choose their seats", async ({ bro
   await test.step("the buyer pays and gets a ticket naming the seat", async () => {
     await ada.getByLabel("Full name").fill("Ada Buyer");
     await ada.getByLabel("Email").fill(`ada-${id}@example.com`);
-    await ada.getByRole("button", { name: "Pay €20.00" }).click();
+    await ada.getByLabel("Discount code", { exact: true }).fill("community25");
+    await ada.getByRole("button", { name: "Apply code" }).click();
+    await ada.getByRole("button", { name: "Pay €15.00" }).click();
     await ada.getByRole("button", { name: "Pay now" }).click();
     await expect(ada.getByRole("img", { name: "QR code for ticket 1" })).toBeVisible();
     await expect(ada.getByText("Stalls · row A · seat 2")).toBeVisible();

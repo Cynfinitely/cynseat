@@ -1,3 +1,4 @@
+import { passKinds } from "../../../domain/orders/offers";
 import { sql } from "drizzle-orm";
 import {
   boolean,
@@ -40,6 +41,7 @@ export const holds = pgTable(
     organizationId: text("organization_id").notNull(),
     eventId: uuid("event_id").notNull(),
     /** Random id kept in the buyer's cookie; guests have no account. */
+    discountCode: text("discount_code"),
     buyerSessionId: text("buyer_session_id").notNull(),
     status: text("status", { enum: holdStatuses }).notNull().default("active"),
     phase: text("phase", { enum: holdPhases }).notNull().default("cart"),
@@ -99,6 +101,9 @@ export const orders = pgTable(
     organizationId: text("organization_id").notNull(),
     eventId: uuid("event_id").notNull(),
     /** Short random reference shown to buyers and organizers. */
+    passKind: text("pass_kind", { enum: passKinds }),
+    discountCode: text("discount_code"),
+    discountPercent: integer("discount_percent"),
     publicId: text("public_id").notNull().unique(),
     holdId: uuid("hold_id")
       .unique()
@@ -342,5 +347,21 @@ export const refundTickets = pgTable(
     primaryKey({ columns: [table.refundId, table.ticketId] }),
     // A ticket can be refunded once.
     unique("refund_tickets_ticket_unique").on(table.ticketId),
+  ],
+);
+
+export const eventDiscounts = pgTable(
+  "event_discounts",
+  {
+    eventId: uuid("event_id")
+      .notNull()
+      .references(() => events.id, { onDelete: "cascade" }),
+    code: text("code").notNull(),
+    percent: integer("percent").notNull(),
+    active: boolean("active").notNull().default(true),
+  },
+  (t) => [
+    primaryKey({ columns: [t.eventId, t.code] }),
+    check("discount_percent_range", sql`${t.percent} between 1 and 100`),
   ],
 );

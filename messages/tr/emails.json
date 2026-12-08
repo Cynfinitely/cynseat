@@ -62,5 +62,11 @@
     "heading": "Biletleriniz burada",
     "body": "{event} etkinliği için {reference} numaralı siparişinizin bağlantısını istediniz. Biletlerinizi görmek için açın.",
     "action": "Biletlerimi aç"
+  },
+  "eventPass": {
+    "subject": "{event} etkinliğine davetlisiniz",
+    "heading": "Ücretsiz etkinlik kartınız",
+    "body": "Merhaba {name}, organizatör {when} tarihindeki {event} etkinliği için adınıza bir kart düzenledi. Kart türü: {pass}. Girişte QR kodunu telefonunuzdan gösterebilir veya kartı indirip yazdırabilirsiniz.",
+    "action": "Kartımı aç"
   }
 }

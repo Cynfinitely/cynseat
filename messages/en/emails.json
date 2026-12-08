@@ -62,5 +62,11 @@
     "heading": "Here are your tickets",
     "body": "You asked for the link to your order {reference} for {event}. Open it to see your tickets.",
     "action": "Open my tickets"
+  },
+  "eventPass": {
+    "subject": "Your invitation to {event}",
+    "heading": "Your free event pass",
+    "body": "Hi {name}, the organizer has issued you a {pass} pass for {event} on {when}. Open your pass to show the QR code on your phone or download a printable copy.",
+    "action": "Open my pass"
   }
 }

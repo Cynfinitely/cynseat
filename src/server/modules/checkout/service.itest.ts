@@ -1,14 +1,24 @@
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { parseTicketCode, ticketCodeMatches } from "../../../domain/tokens/tokens";
+import { scanTicket } from "../checkin/service";
+import { ticketCode, parseTicketCode, ticketCodeMatches } from "../../../domain/tokens/tokens";
 import { createOrg, createPublishedEvent } from "../../../../tests/integration/fixtures";
 import { expectInventoryConsistent } from "../../../../tests/integration/invariants";
 import { createUser, setupTestApp, type TestApp } from "../../../../tests/integration/test-app";
-import { holds, orders, orgProfiles, outboxJobs, tickets, ticketTypes } from "../../db/schema";
-import { cancelEvent, saveTranslation } from "../events/service";
-import { setCart, sweepExpiredHolds, type Buyer } from "../inventory/service";
 import {
+  eventDiscounts,
+  holds,
+  orders,
+  orgProfiles,
+  outboxJobs,
+  tickets,
+  ticketTypes,
+} from "../../db/schema";
+import { cancelEvent, saveTranslation } from "../events/service";
+import { applyCartCode, setCart, sweepExpiredHolds, type Buyer } from "../inventory/service";
+import {
+  issuePass,
   cancelCheckout,
   claimGuestOrders,
   confirmPayment,
@@ -76,6 +86,82 @@ describe("checkout", () => {
       (error: unknown) => error,
     );
 
+  it("issues one named free ticket per invitation, protecting capacity and event permissions", async () => {
+    const { app, org, event } = await setup({ capacity: 4 });
+    const ctx = await org.as(org.admin);
+    const input = {
+      requestId: randomUUID(),
+      ticketTypeId: event.ticketTypeId,
+      kind: "guest" as const,
+      name: "Guest One",
+      email: "guest@example.com",
+      locale: "en" as const,
+    };
+    await expect(
+      issuePass(app, await org.as(org.door), event.id, input, "Guest"),
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await Promise.all([
+      issuePass(app, ctx, event.id, input, "Guest"),
+      issuePass(app, ctx, event.id, input, "Guest"),
+    ]);
+    for (const kind of ["sponsored", "volunteer", "worker"] as const) {
+      await issuePass(app, ctx, event.id, { ...input, requestId: randomUUID(), kind }, kind);
+    }
+    expect(await ticketsOf(input.requestId)).toHaveLength(1);
+    const [guestTicket] = await ticketsOf(input.requestId);
+    const code = ticketCode(app.signingSecret, guestTicket!.id, guestTicket!.tokenVersion);
+    const door = await org.as(org.door);
+    expect(await scanTicket(app, door, event.id, { code, scanId: randomUUID() })).toMatchObject({
+      result: "accepted",
+      ticket: { description: "Guest · Standard" },
+    });
+    expect(await scanTicket(app, door, event.id, { code, scanId: randomUUID() })).toMatchObject({
+      result: "duplicate",
+    });
+    expect(await orderRow(input.requestId)).toMatchObject({
+      passKind: "guest",
+      totalAmount: 0,
+      status: "paid",
+    });
+    await expect(
+      issuePass(app, ctx, event.id, { ...input, requestId: randomUUID() }, "Guest"),
+    ).rejects.toMatchObject({ reason: "sold_out" });
+    await expectInventoryConsistent(app, event.id);
+  });
+  it("checks a discount again at purchase and can fulfill a fully discounted cart", async () => {
+    const { app, event } = await setup();
+    const who = buyer();
+    await setCart(app, who, event.id, [{ ticketTypeId: event.ticketTypeId, quantity: 1 }]);
+    const input = {
+      eventId: event.id,
+      name: "Buyer",
+      email: "buyer@example.com",
+      locale: "en" as const,
+    };
+    await expect(applyCartCode(app, who, event.id, "UNKNOWN")).rejects.toMatchObject({
+      reason: "invalid_discount",
+    });
+    await app.db.insert(eventDiscounts).values({ eventId: event.id, code: "FREE", percent: 100 });
+    await applyCartCode(app, who, event.id, "FREE");
+    await app.db
+      .update(eventDiscounts)
+      .set({ active: false })
+      .where(eq(eventDiscounts.eventId, event.id));
+    await expect(startCheckout(app, who, input)).rejects.toMatchObject({
+      reason: "invalid_discount",
+    });
+    await app.db
+      .update(eventDiscounts)
+      .set({ active: true })
+      .where(eq(eventDiscounts.eventId, event.id));
+    const result = await startCheckout(app, who, input);
+    expect(result.kind).toBe("complete");
+    expect(await orderRow(result.orderId)).toMatchObject({
+      discountCode: "FREE",
+      totalAmount: 0,
+      paymentProvider: "none",
+    });
+  });
   describe("free orders", () => {
     it("are completed at once, with tickets and one confirmation email", async () => {
       const { app, event } = await setup({ price: "0" });

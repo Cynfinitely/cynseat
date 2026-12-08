@@ -7,6 +7,7 @@ import QRCode from "qrcode";
 
 /** Everything printed on one ticket, already in the reader's language. */
 export type TicketPdfInput = {
+  passLabel?: string;
   design?: TicketDesign;
   eventTitle: string;
   /** Date and time, formatted in the event's time zone. */
@@ -164,6 +165,16 @@ export async function renderTicketsPdf(input: TicketPdfInput): Promise<Uint8Arra
     }
     const page = pdf.addPage([PAGE.width, PAGE.height]);
     page.drawRectangle({ x: 0, y: PAGE.height - 8, width: PAGE.width, height: 8, color: accent });
+    if (input.passLabel) {
+      page.drawRectangle({ x: 0, y: PAGE.height - 25, width: PAGE.width, height: 25, color: INK });
+      page.drawText(input.passLabel, {
+        x: MARGIN,
+        y: PAGE.height - 18,
+        size: 15,
+        font: strong,
+        color: rgb(1, 1, 1),
+      });
+    }
     let titleY = PAGE.height - 78;
     if (art && design?.layout === "artwork") {
       const size = art.scaleToFit(width, 175);

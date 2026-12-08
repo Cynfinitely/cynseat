@@ -62,5 +62,11 @@
     "heading": "Tässä ovat lippusi",
     "body": "Pyysit linkkiä tilaukseesi {reference} tapahtumaan {event}. Avaa se nähdäksesi lippusi.",
     "action": "Avaa lippuni"
+  },
+  "eventPass": {
+    "subject": "Kutsusi tapahtumaan {event}",
+    "heading": "Maksuton tapahtumapassisi",
+    "body": "Hei {name}, järjestäjä on myöntänyt sinulle passin tapahtumaan {event} ({when}). Passin tyyppi on {pass}. Avaa passi näyttääksesi QR-koodin puhelimesta tai ladataksesi tulostettavan version.",
+    "action": "Avaa passini"
   }
 }

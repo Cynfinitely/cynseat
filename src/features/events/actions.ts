@@ -1,4 +1,8 @@
 "use server";
+import { manageDiscount } from "@/server/modules/checkout/offers";
+import { getTranslations } from "next-intl/server";
+import { issuePass } from "@/server/modules/checkout/service";
+import { passSchema, codeName, discountSchema } from "@/domain/orders/offers";
 
 import { ticketLayouts } from "@/domain/events/ticket-design";
 import { saveTicketDesign } from "@/server/modules/tickets/design";
@@ -207,4 +211,25 @@ export async function saveTicketDesignAction(orgSlug: string, eventId: string, d
       data.get("remove") === "on",
     );
   });
+}
+
+export async function issuePassAction(orgSlug: string, eventId: string, input: unknown) {
+  return orgAction(orgSlug, passSchema, input, async (app, ctx, data) => {
+    const t = await getTranslations({ locale: data.locale, namespace: "events.offers" });
+    await issuePass(app, ctx, z.uuid().parse(eventId), data, t(data.kind));
+  });
+}
+
+export async function saveCodeAction(orgSlug: string, eventId: string, input: unknown) {
+  return orgAction(
+    orgSlug,
+    z.discriminatedUnion("operation", [
+      discountSchema.extend({ operation: z.literal("create") }),
+      z.object({ operation: z.literal("disable"), code: codeName }),
+    ]),
+    input,
+    async (app, ctx, data) => {
+      await manageDiscount(app, ctx, z.uuid().parse(eventId), data);
+    },
+  );
 }
