@@ -669,6 +669,7 @@ export async function issuePass(
   roleLabel: string,
 ) {
   authorizeOrg(ctx, "event.manage");
+  if (ctx.profile.approvalStatus !== "approved") throw conflict("not_on_sale");
   const orderId = input.requestId;
   await transactionWithRetry(deps.db, async (tx) => {
     const [event] = await tx

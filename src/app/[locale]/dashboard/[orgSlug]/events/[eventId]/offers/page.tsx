@@ -46,6 +46,7 @@ export default async function OffersPage({
       }),
     }));
   const open =
+    ctx.profile.approvalStatus === "approved" &&
     detail.event.status === "published" &&
     (detail.event.endsAt ?? detail.event.startsAt) > app.clock.now();
   return (
