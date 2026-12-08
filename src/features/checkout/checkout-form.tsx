@@ -11,7 +11,12 @@ import { Input } from "@/components/ui/input";
 import { checkoutSchema } from "@/domain/orders/schemas";
 import { useRouter } from "@/i18n/navigation";
 import { useErrorText } from "@/lib/use-error-text";
-import { cancelCheckoutAction, setCartAction, startCheckoutAction } from "./actions";
+import {
+  applyDiscountAction,
+  cancelCheckoutAction,
+  setCartAction,
+  startCheckoutAction,
+} from "./actions";
 import { useCheckoutErrorText } from "./use-checkout-error";
 
 type Values = { email: string; name: string };
@@ -19,6 +24,8 @@ type Values = { email: string; name: string };
 export function CheckoutForm({
   eventId,
   eventPath,
+  appliedCode,
+  discountPercent,
   submitLabel,
   paying,
   defaults,
@@ -26,6 +33,8 @@ export function CheckoutForm({
   eventId: string;
   /** Where "change tickets" goes back to. */
   eventPath: string;
+  appliedCode: string | null;
+  discountPercent: number;
   submitLabel: string;
   /** True when a payment page is already open for this cart. */
   paying: boolean;
@@ -37,6 +46,8 @@ export function CheckoutForm({
   const errorText = useErrorText();
   const checkoutErrorText = useCheckoutErrorText();
   const [formError, setFormError] = useState<string>();
+  const [code, setCode] = useState(appliedCode ?? "");
+  const [applying, setApplying] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const {
     register,
@@ -47,9 +58,16 @@ export function CheckoutForm({
     defaultValues: defaults,
   });
 
+  const normalizedCode = code.trim().toUpperCase();
+  const removingCode = Boolean(appliedCode && (!normalizedCode || normalizedCode === appliedCode));
   const onSubmit = handleSubmit(async (values) => {
     setFormError(undefined);
-    const result = await startCheckoutAction({ ...values, eventId, locale });
+    const result = await startCheckoutAction({
+      ...values,
+      eventId,
+      locale,
+      expectedCode: appliedCode,
+    });
     if (!result.ok) {
       setFormError(checkoutErrorText(result));
       router.refresh();
@@ -91,8 +109,64 @@ export function CheckoutForm({
           {...register("email")}
         />
       </Field>
+      {!paying && (
+        <fieldset className="border-line rounded-xl border p-4">
+          <legend className="px-1 text-sm font-medium">{t("discount")}</legend>
+          <div className="flex flex-wrap items-center gap-2">
+            <Input
+              aria-label={t("discount")}
+              value={code}
+              maxLength={32}
+              onChange={(e) => setCode(e.target.value)}
+              disabled={busy || applying}
+            />
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={busy || applying || (!code.trim() && !appliedCode)}
+              onClick={async () => {
+                const remove = removingCode;
+                setApplying(true);
+                try {
+                  const r = await applyDiscountAction(
+                    eventId,
+                    remove ? null : code.trim().toUpperCase(),
+                  );
+                  if (!r.ok) {
+                    setFormError(t("invalidCode"));
+                    return;
+                  }
+                  setFormError(undefined);
+                  setCode(remove ? "" : code.trim().toUpperCase());
+                  router.refresh();
+                } finally {
+                  setApplying(false);
+                }
+              }}
+            >
+              {removingCode ? t("removeCode") : t("applyCode")}
+            </Button>
+          </div>
+          {appliedCode && (
+            <p role="status" className="mt-2 text-sm">
+              {discountPercent
+                ? t("applied", { code: appliedCode, percent: discountPercent })
+                : t("invalidCode")}
+            </p>
+          )}
+        </fieldset>
+      )}
       <div className="flex flex-wrap gap-2">
-        <Button type="submit" disabled={busy}>
+        <Button
+          type="submit"
+          disabled={
+            busy ||
+            applying ||
+            (!paying &&
+              (code.trim().toUpperCase() !== (appliedCode ?? "") ||
+                Boolean(appliedCode && !discountPercent)))
+          }
+        >
           {submitLabel}
         </Button>
         <Button variant="ghost" disabled={busy} onClick={change}>

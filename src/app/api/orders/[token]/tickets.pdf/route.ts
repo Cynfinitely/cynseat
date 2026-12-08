@@ -28,6 +28,9 @@ export async function GET(
   const { event } = order;
 
   const bytes = await renderTicketsPdf({
+    passLabel: order.passKind
+      ? (await getTranslations({ locale, namespace: "events.offers" }))(order.passKind)
+      : undefined,
     design: await getTicketDesign(getApp().db, event.id),
     eventTitle: event.title,
     admission: await ticketAdmission(locale, event),

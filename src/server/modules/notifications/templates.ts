@@ -21,13 +21,14 @@ export type EmailTemplate =
       data: { inviter: string; organization: string; role: string; url: string };
     }
   | {
-      template: "orderConfirmation";
+      template: "orderConfirmation" | "eventPass";
       data: {
         name: string;
         event: string;
         when: string;
         reference: string;
         tickets: string;
+        pass?: string;
         url: string;
       };
     }

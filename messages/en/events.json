@@ -140,7 +140,11 @@
     "deleteConfirm": "Delete this draft? This cannot be undone.",
     "done": "done",
     "todo": "to do",
-    "payments_not_ready": "Your organization can take payments, or every ticket is free"
+    "payments_not_ready": "Your organization can take payments, or every ticket is free",
+    "editDetails": "Edit event details",
+    "chooseLocation": "Set the location",
+    "addQuantity": "Add quantity-only tickets",
+    "addSeats": "Set up numbered seats"
   },
   "cover": {
     "title": "Poster",
@@ -239,5 +243,39 @@
     "selected": "Seat {seat} selected",
     "pick": "Choose a seat in row A.",
     "count": "{count, plural, one {# ticket selected} other {# tickets selected}}"
+  },
+  "offers": {
+    "title": "Invitations & discounts",
+    "invite": "Issue a free invitation or crew pass",
+    "inviteHint": "Choose a role and one ticket from your event allocation. For assigned seating, select an available seat. The recipient gets a ticket by email. You can also print their QR pass below.",
+    "publishFirst": "Publish the event and add an active ticket type to issue passes before the event ends.",
+    "role": "Pass role",
+    "allocation": "Ticket allocation",
+    "chooseSeat": "Choose a seat",
+    "name": "Pass holder’s name",
+    "email": "Recipient email",
+    "send": "Issue and email pass",
+    "sent": "Pass issued. The confirmation email is queued for delivery.",
+    "gone": "This ticket or seat is unavailable. Choose another.",
+    "failed": "Please check the details and try again.",
+    "codes": "Discount codes",
+    "codesHint": "Choose a percentage for all tickets in this event. Share the code with buyers to apply before payment. Each code can be used until you disable it.",
+    "code": "Code (3–32 letters, numbers, dashes or underscores)",
+    "percent": "Discount (%)",
+    "create": "Create code",
+    "saved": "Code created.",
+    "duplicate": "This code already exists. Choose a new code.",
+    "disable": "Disable",
+    "disabled": "Disabled",
+    "issued": "Issued passes",
+    "none": "Issued invitations and crew passes will appear here.",
+    "print": "Download printable QR pass",
+    "orders": "View orders",
+    "sponsored": "Sponsored ticket",
+    "guest": "Special guest",
+    "volunteer": "Volunteer",
+    "worker": "Event worker",
+    "seat": "{section} · row {row} · seat {seat}",
+    "guide": "Create a discount code, or issue a free, named QR pass to a sponsored attendee, special guest, volunteer or worker."
   }
 }

@@ -1,3 +1,6 @@
+import { discountedUnit } from "@/domain/orders/offers";
+import { activeDiscount } from "../checkout/discounts";
+import { findOrderByHold } from "../checkout/repo";
 import { ticketLabel } from "@/domain/events/ticket-label";
 import { CART_HOLD_SECONDS } from "../../../domain/orders/types";
 import type { Db } from "../../db/client";
@@ -25,6 +28,8 @@ export type CartSeat = {
 };
 
 export type Cart = {
+  discountCode: string | null;
+  discountPercent: number;
   holdId: string;
   eventId: string;
   expiresAt: Date;
@@ -71,8 +76,17 @@ async function cartOf(tx: DbOrTx, hold: repo.HoldRow, currency: string): Promise
     hold.eventId,
     items.map((item) => item.ticketTypeId),
   );
+  const pendingOrder = hold.phase === "checkout" ? await findOrderByHold(tx, hold.id) : undefined;
+  const discount =
+    !pendingOrder && hold.discountCode
+      ? await activeDiscount(tx, hold.eventId, hold.discountCode)
+      : undefined;
+  const percent = pendingOrder?.discountPercent ?? discount?.percent ?? 0;
   const seats = (await repo.findHeldSeats(tx, hold.id)).map(
-    ({ sectionId: _sectionId, ...seat }) => seat,
+    ({ sectionId: _sectionId, ...seat }) => ({
+      ...seat,
+      unitPriceAmount: discountedUnit(seat.unitPriceAmount, percent),
+    }),
   );
   const lines = items.map((item) => {
     const type = types.find((candidate) => candidate.id === item.ticketTypeId)!;
@@ -80,10 +94,12 @@ async function cartOf(tx: DbOrTx, hold: repo.HoldRow, currency: string): Promise
       ticketTypeId: item.ticketTypeId,
       name: ticketLabel(type.name, type.ageGroup),
       quantity: item.quantity,
-      unitPriceAmount: type.priceAmount,
+      unitPriceAmount: discountedUnit(type.priceAmount, percent),
     };
   });
   return {
+    discountCode: hold.discountCode,
+    discountPercent: percent,
     holdId: hold.id,
     eventId: hold.eventId,
     expiresAt: hold.expiresAt,
@@ -239,4 +255,19 @@ export async function sweepExpiredHolds(deps: Deps, limit = 100): Promise<number
     released += await transactionWithRetry(deps.db, (tx) => releaseExpiredHolds(tx, eventId, now));
   }
   return released;
+}
+
+export async function applyCartCode(
+  deps: Deps,
+  buyer: Buyer,
+  eventId: string,
+  code: string | null,
+) {
+  await transactionWithRetry(deps.db, async (tx) => {
+    const hold = await repo.lockActiveHold(tx, eventId, buyer.sessionId);
+    if (!hold || hold.phase !== "cart" || hold.expiresAt <= deps.clock.now())
+      throw conflict("cart_expired");
+    if (code && !(await activeDiscount(tx, eventId, code))) throw conflict("invalid_discount");
+    await repo.markHold(tx, hold.id, { discountCode: code });
+  });
 }

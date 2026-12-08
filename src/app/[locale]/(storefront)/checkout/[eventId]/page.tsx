@@ -69,6 +69,8 @@ export default async function CheckoutPage({ params, searchParams }: Props) {
         <CheckoutForm
           eventId={eventId}
           eventPath={eventPath}
+          appliedCode={cart.discountCode}
+          discountPercent={cart.discountPercent}
           paying={cart.phase === "checkout"}
           submitLabel={
             cart.totalAmount === 0 ? t("getTickets") : t("pay", { total: money(cart.totalAmount) })
@@ -112,6 +114,11 @@ export default async function CheckoutPage({ params, searchParams }: Props) {
               </li>
             ))}
           </ul>
+          {cart.discountCode && cart.discountPercent > 0 && (
+            <p className="text-brand-700 text-sm">
+              {t("applied", { code: cart.discountCode, percent: cart.discountPercent })}
+            </p>
+          )}
           <p className="text-ink border-line mt-2 flex justify-between border-t pt-3 font-semibold">
             <span>{(await getTranslations("checkout.selector"))("total")}</span>
             <span>{money(cart.totalAmount)}</span>

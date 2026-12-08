@@ -140,7 +140,11 @@
     "deleteConfirm": "Poistetaanko tämä luonnos? Tätä ei voi kumota.",
     "done": "valmis",
     "todo": "tekemättä",
-    "payments_not_ready": "Organisaatiosi voi vastaanottaa maksuja tai kaikki liput ovat ilmaisia"
+    "payments_not_ready": "Organisaatiosi voi vastaanottaa maksuja tai kaikki liput ovat ilmaisia",
+    "editDetails": "Muokkaa tapahtuman tietoja",
+    "chooseLocation": "Valitse tapahtumapaikka",
+    "addQuantity": "Lisää numeroimattomia lippuja",
+    "addSeats": "Määritä numeroidut paikat"
   },
   "cover": {
     "title": "Juliste",
@@ -239,5 +243,39 @@
     "selected": "Valittu paikka: {seat}",
     "pick": "Valitse paikka riviltä A.",
     "count": "{count, plural, one {# lippu valittu} other {# lippua valittu}}"
+  },
+  "offers": {
+    "title": "Kutsut ja alennukset",
+    "invite": "Lähetä maksuton kutsu tai henkilökuntapassi",
+    "inviteHint": "Valitse rooli ja yksi tapahtuman lipuista. Valitse numeroidulle lipulle vapaa istumapaikka. Vastaanottaja saa lipun sähköpostitse. Voit myös tulostaa QR-passin alta.",
+    "publishFirst": "Julkaise tapahtuma ja lisää aktiivinen lipputyyppi. Passeja voi myöntää tapahtuman päättymiseen asti.",
+    "role": "Passin rooli",
+    "allocation": "Lipputyyppi",
+    "chooseSeat": "Valitse paikka",
+    "name": "Passinhaltijan nimi",
+    "email": "Vastaanottajan sähköposti",
+    "send": "Luo ja lähetä passi",
+    "sent": "Passi on luotu ja sähköpostivahvistus on lähetysjonossa.",
+    "gone": "Lippu tai paikka ei ole enää saatavilla. Valitse toinen.",
+    "failed": "Tarkista tiedot ja yritä uudelleen.",
+    "codes": "Alennuskoodit",
+    "codesHint": "Valitse prosenttialennus tapahtuman kaikille lipuille. Jaa koodi ostajille, jotka voivat käyttää sitä ennen maksua. Koodi toimii, kunnes poistat sen käytöstä.",
+    "code": "Koodi (3–32 kirjainta, numeroa, yhdys- tai alaviivaa)",
+    "percent": "Alennus (%)",
+    "create": "Luo koodi",
+    "saved": "Koodi luotu.",
+    "duplicate": "Koodi on jo olemassa. Valitse uusi koodi.",
+    "disable": "Poista käytöstä",
+    "disabled": "Pois käytöstä",
+    "issued": "Myönnetyt passit",
+    "none": "Myönnetyt kutsut ja henkilökuntapassit näkyvät tässä.",
+    "print": "Lataa tulostettava QR-passi",
+    "orders": "Näytä tilaukset",
+    "sponsored": "Sponsoroitu lippu",
+    "guest": "Kutsuvieras",
+    "volunteer": "Vapaaehtoinen",
+    "worker": "Työntekijä",
+    "seat": "{section} · rivi {row} · paikka {seat}",
+    "guide": "Luo alennuskoodi tai myönnä maksuton henkilökohtainen QR-passi sponsoroidulle osallistujalle, kutsuvieraalle, vapaaehtoiselle tai työntekijälle."
   }
 }

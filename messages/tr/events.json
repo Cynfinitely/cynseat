@@ -140,7 +140,11 @@
     "deleteConfirm": "Bu taslak silinsin mi? Bu işlem geri alınamaz.",
     "done": "tamam",
     "todo": "yapılacak",
-    "payments_not_ready": "Kuruluşunuz ödeme alabiliyor veya tüm biletler ücretsiz"
+    "payments_not_ready": "Kuruluşunuz ödeme alabiliyor veya tüm biletler ücretsiz",
+    "editDetails": "Etkinlik bilgilerini düzenle",
+    "chooseLocation": "Etkinlik yerini belirle",
+    "addQuantity": "Adetle satılan bilet ekle",
+    "addSeats": "Numaralı koltukları ayarla"
   },
   "cover": {
     "title": "Afiş",
@@ -239,5 +243,39 @@
     "selected": "Seçilen koltuk: {seat}",
     "pick": "A sırasından bir koltuk seç.",
     "count": "{count} bilet seçildi"
+  },
+  "offers": {
+    "title": "Davetiyeler ve indirimler",
+    "invite": "Ücretsiz davetiye veya görevli kartı oluştur",
+    "inviteHint": "Rolü ve etkinlik kontenjanından bir bilet seç. Numaralı bilet için boş bir koltuk seç. Bilet, alıcıya e-postayla gönderilir. QR kodlu kartı aşağıdan da yazdırabilirsin.",
+    "publishFirst": "Kart oluşturmak için etkinliği yayınla ve etkin bir bilet türü ekle. Kartları etkinlik bitene kadar oluşturabilirsin.",
+    "role": "Kart türü",
+    "allocation": "Kontenjandan düşülecek bilet",
+    "chooseSeat": "Koltuk seç",
+    "name": "Kart sahibinin adı",
+    "email": "Alıcının e-postası",
+    "send": "Kartı oluştur ve gönder",
+    "sent": "Kart oluşturuldu ve onay e-postası gönderim sırasına alındı.",
+    "gone": "Bu bilet veya koltuk artık müsait değil. Başka birini seç.",
+    "failed": "Bilgileri kontrol edip tekrar dene.",
+    "codes": "İndirim kodları",
+    "codesHint": "Bu etkinliğin tüm biletleri için bir indirim yüzdesi belirle. Alıcılar paylaştığın kodu ödemeden önce uygular. Kod, sen kapatana kadar kullanılabilir.",
+    "code": "Kod (3–32 harf, rakam, tire veya alt çizgi)",
+    "percent": "İndirim (%)",
+    "create": "Kod oluştur",
+    "saved": "Kod oluşturuldu.",
+    "duplicate": "Bu kod zaten mevcut. Yeni bir kod seç.",
+    "disable": "Devre dışı bırak",
+    "disabled": "Devre dışı",
+    "issued": "Oluşturulan kartlar",
+    "none": "Oluşturduğun davetiyeler ve görevli kartları burada görünür.",
+    "print": "Yazdırılabilir QR kartını indir",
+    "orders": "Siparişleri gör",
+    "sponsored": "Sponsorlu bilet",
+    "guest": "Özel misafir",
+    "volunteer": "Gönüllü",
+    "worker": "Etkinlik görevlisi",
+    "seat": "{section} · sıra {row} · koltuk {seat}",
+    "guide": "İndirim kodu oluşturabilir veya sponsorlu katılımcı, özel misafir, gönüllü ve görevlilere adlarına düzenlenmiş ücretsiz QR kartı gönderebilirsin."
   }
 }

@@ -38,6 +38,9 @@ export default async function OrderPage({ params }: Props) {
 
   const format = await getFormatter();
   const { event } = order;
+  const passLabel = order.passKind
+    ? (await getTranslations("events.offers"))(order.passKind)
+    : null;
   const design = order.tickets.length ? await getTicketDesign(getApp().db, event.id) : null;
   const eventPath = `/o/${event.organization.slug}/e/${event.slug}`;
   const contentLang = event.contentLocale === locale ? undefined : event.contentLocale;
@@ -155,6 +158,12 @@ export default async function OrderPage({ params }: Props) {
                     style={{ borderTopColor: "var(--ticket-accent)" }}
                     className="border-t-brand-600 flex h-full flex-col items-center gap-3 border-t-4 p-6 text-center"
                   >
+                    {passLabel && (
+                      <div className="bg-ink w-full rounded-lg p-3 text-white">
+                        <strong className="text-xl">{passLabel}</strong>
+                        <p>{order.buyerName}</p>
+                      </div>
+                    )}
                     {design?.artwork && (
                       <div
                         aria-hidden
