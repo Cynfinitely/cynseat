@@ -79,6 +79,7 @@ export type EventVenueInput = z.infer<typeof eventVenueSchema>;
 
 /** Prices arrive as typed text ("12,50") and are parsed against the event's currency. */
 export const ticketTypeSchema = z.object({
+  supporter: z.boolean().optional(),
   name: z.string().trim().min(1, "required").max(80, "too_long"),
   description: optionalText(300),
   ageGroup: optionalText(40),

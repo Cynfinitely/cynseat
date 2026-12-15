@@ -4,7 +4,10 @@
     "total": "Yhteensä",
     "continue": "Jatka",
     "none": "Valitse vähintään yksi lippu.",
-    "max": "Voit ostaa enintään {max} lippua yhdessä tilauksessa."
+    "max": "Voit ostaa enintään {max} lippua yhdessä tilauksessa.",
+    "support": "Hinta per lippu (vähintään {amount})",
+    "supportHint": "Voit tukea järjestäjää maksamalla enemmän. Sama hinta koskee jokaista valitsemaasi tukilippua.",
+    "below": "Anna jokaiselle tukilipulle vähintään vähimmäishinta."
   },
   "page": {
     "title": "Kassa",
@@ -27,7 +30,8 @@
     "applyCode": "Käytä koodia",
     "removeCode": "Poista koodi",
     "applied": "{code} käytössä · alennus {percent} %",
-    "invalidCode": "Anna tapahtuman voimassa oleva koodi tai poista koodi ja jatka."
+    "invalidCode": "Anna tapahtuman voimassa oleva koodi tai poista koodi ja jatka.",
+    "supportHint": "Alennuskoodit eivät koske tukilippuja."
   },
   "order": {
     "title": "Tilaus {reference}",
@@ -78,6 +82,7 @@
     "try_again": "Jokin meni vikaan. Yritä uudelleen.",
     "seats_taken": "Osa paikoista ei ole enää saatavilla.",
     "too_many_requests": "Liian monta yritystä. Odota hetki ja yritä uudelleen.",
-    "invalid_discount": "Anna tapahtuman voimassa oleva koodi tai poista koodi ja jatka."
+    "invalid_discount": "Anna tapahtuman voimassa oleva koodi tai poista koodi ja jatka.",
+    "invalid_support": "Tarkista tukilipun summa ja nykyinen vähimmäishinta."
   }
 }

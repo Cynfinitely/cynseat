@@ -69,6 +69,8 @@ export default async function CheckoutPage({ params, searchParams }: Props) {
         <CheckoutForm
           eventId={eventId}
           eventPath={eventPath}
+          hasSupporter={cart.lines.some((line) => line.supporter)}
+          allowCode={cart.seats.length > 0 || cart.lines.some((line) => !line.supporter)}
           appliedCode={cart.discountCode}
           discountPercent={cart.discountPercent}
           paying={cart.phase === "checkout"}

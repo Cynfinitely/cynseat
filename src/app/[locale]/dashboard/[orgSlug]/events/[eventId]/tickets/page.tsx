@@ -45,6 +45,7 @@ export default async function EventTicketsPage({ params }: Props) {
             name: type.name,
             ageGroup: type.ageGroup ?? "",
             description: type.description ?? "",
+            supporter: type.supporter,
             price: toMoneyInput(type.priceAmount, event.currency),
             capacity: String(type.capacity ?? ""),
             salesStartAt: local(type.salesStartAt),

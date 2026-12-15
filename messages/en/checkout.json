@@ -4,7 +4,10 @@
     "total": "Total",
     "continue": "Continue",
     "none": "Choose at least one ticket.",
-    "max": "You can buy up to {max} tickets in one order."
+    "max": "You can buy up to {max} tickets in one order.",
+    "support": "Amount per ticket (minimum {amount})",
+    "supportHint": "You can pay more to support the organizer. This amount applies to each ticket of this type.",
+    "below": "Enter at least the minimum price for each supporter ticket."
   },
   "page": {
     "title": "Checkout",
@@ -27,7 +30,8 @@
     "applyCode": "Apply code",
     "removeCode": "Remove code",
     "applied": "{code} applied · {percent}% off",
-    "invalidCode": "Enter an active code for this event or remove it to continue."
+    "invalidCode": "Enter an active code for this event or remove it to continue.",
+    "supportHint": "Discount codes apply only to standard tickets."
   },
   "order": {
     "title": "Order {reference}",
@@ -78,6 +82,7 @@
     "try_again": "Something went wrong. Please try again.",
     "seats_taken": "Some of those seats are no longer available.",
     "too_many_requests": "Too many attempts. Please wait a minute and try again.",
-    "invalid_discount": "Enter an active code for this event or remove it to continue."
+    "invalid_discount": "Enter an active code for this event or remove it to continue.",
+    "invalid_support": "Check your supporter amount and the current minimum."
   }
 }

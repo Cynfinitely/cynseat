@@ -4,7 +4,10 @@
     "total": "Toplam",
     "continue": "Devam et",
     "none": "En az bir bilet seçin.",
-    "max": "Tek siparişte en fazla {max} bilet alabilirsiniz."
+    "max": "Tek siparişte en fazla {max} bilet alabilirsiniz.",
+    "support": "Bilet başına tutar (en az {amount})",
+    "supportHint": "Destek olmak için daha yüksek bir tutar girebilirsiniz. Bu tutar seçtiğiniz her destekçi bileti için geçerlidir.",
+    "below": "Her destekçi bileti için en az taban fiyatı girin."
   },
   "page": {
     "title": "Ödeme",
@@ -27,7 +30,8 @@
     "applyCode": "Kodu uygula",
     "removeCode": "Kodu kaldır",
     "applied": "{code} uygulandı · %{percent} indirim",
-    "invalidCode": "Geçerli bir etkinlik kodu gir veya devam etmek için kodu kaldır."
+    "invalidCode": "Geçerli bir etkinlik kodu gir veya devam etmek için kodu kaldır.",
+    "supportHint": "İndirim kodları destekçi biletlerinde geçerli değildir."
   },
   "order": {
     "title": "Sipariş {reference}",
@@ -78,6 +82,7 @@
     "try_again": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
     "seats_taken": "Bu koltukların bazıları artık müsait değil.",
     "too_many_requests": "Çok fazla deneme yapıldı. Lütfen bir dakika bekleyip tekrar deneyin.",
-    "invalid_discount": "Geçerli bir etkinlik kodu gir veya devam etmek için kodu kaldır."
+    "invalid_discount": "Geçerli bir etkinlik kodu gir veya devam etmek için kodu kaldır.",
+    "invalid_support": "Destek tutarını ve güncel taban fiyatı kontrol edin."
   }
 }

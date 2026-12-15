@@ -1,7 +1,7 @@
 import { and, eq, isNull } from "drizzle-orm";
 import type { z } from "zod";
 import { discountedUnit, type passSchema } from "@/domain/orders/offers";
-import { activeDiscount } from "./discounts";
+import { activeDiscount, cartUnitPrice } from "./discounts";
 import { events, ticketTypes, eventSeats, ticketTypeSections } from "../../db/schema";
 import { authorizeOrg } from "../../authz/authorize";
 import type { OrgContext } from "../orgs/service";
@@ -224,13 +224,22 @@ export async function startCheckout(
       ? await activeDiscount(tx, event.id, hold.discountCode)
       : undefined;
     if (hold.discountCode && !discount) throw conflict("invalid_discount");
-    for (const item of [...lines, ...seats])
+    for (const line of lines)
+      line.unitPriceAmount = cartUnitPrice(
+        line.unitPriceAmount,
+        line.supporter,
+        line.supporterAmount,
+        discount?.percent ?? 0,
+      );
+    for (const item of seats)
       item.unitPriceAmount = discountedUnit(item.unitPriceAmount, discount?.percent ?? 0);
     const quantity = lines.reduce((sum, line) => sum + line.quantity, 0) + seats.length;
     if (quantity === 0) throw conflict("cart_expired");
     const totalAmount =
       lines.reduce((sum, line) => sum + line.quantity * line.unitPriceAmount, 0) +
       seats.reduce((sum, seat) => sum + seat.unitPriceAmount, 0);
+    if (totalAmount > 99999999 && lines.some((line) => line.supporter))
+      throw conflict("invalid_support");
     const profile = await repo.findPaymentProfile(tx, event.organizationId);
 
     const direct = deps.gateway.directMerchant;

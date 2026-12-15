@@ -44,7 +44,7 @@ export async function registerOrganization(page: Page, name: string): Promise<st
 export async function publishEvent(
   page: Page,
   orgSlug: string,
-  options: { title: string; price: string; capacity: number },
+  options: { title: string; price: string; capacity: number; supporter?: boolean },
 ): Promise<string> {
   await page.goto(`/en/dashboard/${orgSlug}/events/new`);
   await page.getByLabel("Event name").fill(options.title);
@@ -59,6 +59,7 @@ export async function publishEvent(
   await page.getByRole("link", { name: "Tickets", exact: true }).click();
   await page.getByLabel("Name", { exact: true }).fill("Standard");
   await page.getByLabel("Price (EUR)").fill(options.price);
+  if (options.supporter) await page.getByRole("checkbox", { name: /Supporter ticket/ }).check();
   await page.getByLabel("Number of tickets").fill(String(options.capacity));
   await page.getByRole("button", { name: "Add ticket type" }).click();
   await expect(page.getByText(`of ${options.capacity} sold`)).toBeVisible();

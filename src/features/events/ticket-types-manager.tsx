@@ -20,6 +20,7 @@ export type TicketTypeValues = {
   name: string;
   ageGroup: string;
   description: string;
+  supporter: boolean;
   price: string;
   capacity: string;
   salesStartAt: string;
@@ -49,6 +50,7 @@ const blank: TicketTypeValues = {
   name: "",
   ageGroup: "",
   description: "",
+  supporter: false,
   price: "",
   capacity: "",
   salesStartAt: "",
@@ -110,7 +112,9 @@ export function TicketTypesManager({
                         {ticketLabel(type.values.name, type.values.ageGroup)}
                       </p>
                       <p className="text-muted text-sm">
-                        {type.priceLabel}
+                        {type.values.supporter
+                          ? t("minimum", { amount: type.priceLabel })
+                          : type.priceLabel}
                         {" · "}
                         {type.seated
                           ? t("seatedSold", { sold: type.sold })
@@ -289,6 +293,13 @@ function TicketTypeForm({
               {...register("capacity")}
             />
           </Field>
+          <label className="bg-surface-muted flex items-start gap-3 rounded-xl p-4 text-sm sm:col-span-2">
+            <input type="checkbox" className="mt-1 size-4 shrink-0" {...register("supporter")} />
+            <span>
+              <strong>{t("supporter")}</strong>
+              <span className="text-muted block">{t("supportHint")}</span>
+            </span>
+          </label>
           <Field
             id={`${prefix}-salesStartAt`}
             label={t("salesStartAt")}

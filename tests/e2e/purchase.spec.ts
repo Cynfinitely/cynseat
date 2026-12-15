@@ -30,6 +30,33 @@ test.describe("buying tickets", () => {
     test.setTimeout(120_000);
   });
 
+  test("supporter tickets enforce the minimum and charge the chosen amount per ticket", async ({
+    browser,
+  }) => {
+    const { page: owner, orgSlug } = await organizer(browser);
+    const path = await publishEvent(owner, orgSlug, {
+      title: "Support " + uniqueId(),
+      price: "30",
+      capacity: 20,
+      supporter: true,
+    });
+    const page = await guest(browser);
+    await page.goto("/en" + path);
+    await page.getByLabel("Standard").selectOption("2");
+    const amount = page.getByLabel(/Amount per ticket/);
+    await amount.fill("29.99");
+    const next = page.getByRole("button", { name: "Continue" });
+    await expect(next).toBeDisabled();
+    await amount.fill("42,50");
+    await expect(page.getByText("€85.00")).toBeVisible();
+    await next.click();
+    await page.getByLabel("Full name").fill("Test Supporter");
+    await page.getByLabel("Email").fill(uniqueId() + "@example.com");
+    await page.getByRole("button", { name: "Pay €85.00" }).click();
+    await page.getByRole("button", { name: "Pay now" }).click();
+    await expect(page.getByRole("img", { name: "QR code for ticket 2" })).toBeVisible();
+    await expect(page.getByText("€85.00").first()).toBeVisible();
+  });
   test("a guest gets free tickets with QR codes, on the page and by email", async ({ browser }) => {
     const { page: owner, orgSlug } = await organizer(browser);
     const title = `Free Concert ${uniqueId()}`;

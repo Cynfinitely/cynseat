@@ -67,16 +67,17 @@ export async function insertHold(
 
 export async function findHoldItems(db: DbOrTx, holdId: string) {
   return db
-    .select({ ticketTypeId: holdItems.ticketTypeId, quantity: holdItems.quantity })
+    .select({
+      ticketTypeId: holdItems.ticketTypeId,
+      quantity: holdItems.quantity,
+      supporterAmount: holdItems.supporterAmount,
+    })
     .from(holdItems)
     .where(eq(holdItems.holdId, holdId))
     .orderBy(asc(holdItems.ticketTypeId));
 }
 
-export async function setHoldItem(
-  db: DbOrTx,
-  item: { holdId: string; eventId: string; ticketTypeId: string; quantity: number },
-): Promise<void> {
+export async function setHoldItem(db: DbOrTx, item: typeof holdItems.$inferInsert): Promise<void> {
   if (item.quantity === 0) {
     await db
       .delete(holdItems)
@@ -88,7 +89,7 @@ export async function setHoldItem(
     .values(item)
     .onConflictDoUpdate({
       target: [holdItems.holdId, holdItems.ticketTypeId],
-      set: { quantity: item.quantity },
+      set: { quantity: item.quantity, supporterAmount: item.supporterAmount ?? null },
     });
 }
 
@@ -248,6 +249,7 @@ export async function findCartTypes(db: DbOrTx, eventId: string, ticketTypeIds: 
       id: ticketTypes.id,
       name: ticketTypes.name,
       ageGroup: ticketTypes.ageGroup,
+      supporter: ticketTypes.supporter,
       priceAmount: ticketTypes.priceAmount,
       maxPerOrder: ticketTypes.maxPerOrder,
     })

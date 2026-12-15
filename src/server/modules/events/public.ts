@@ -39,6 +39,7 @@ export type PublicTicketType = {
   kind: "ga" | "seated";
   name: string;
   description: string | null;
+  supporter: boolean;
   priceAmount: number;
   state: SaleState;
   /** Shown only when few are left. */
@@ -182,6 +183,7 @@ export async function getPublicEvent(
         kind: type.kind,
         name: ticketLabel(type.name, type.ageGroup),
         description: type.description,
+        supporter: type.supporter,
         priceAmount: type.priceAmount,
         state:
           event.status === "cancelled" || event.salesPaused
