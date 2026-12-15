@@ -116,7 +116,10 @@
     "ageGroup": "İndirimli yaş grubu",
     "ageGroupHint": "Yaş indirimi için indirimli fiyattan bir bilet türü ekleyin ve kimlerin yararlanabileceğini belirtin. Örneğin: “7–15 yaş” veya “65+”.",
     "manageSeating": "Koltuk fiyatlarını yönet",
-    "seatedSold": "Numaralı koltuk · {sold} satıldı"
+    "seatedSold": "Numaralı koltuk · {sold} satıldı",
+    "supporter": "Destekçi bileti",
+    "supportHint": "Sıfırdan büyük bir taban fiyat girin. Alıcılar bilet başına daha fazla ödeyebilir. Destekçi biletlerinde indirim kodu geçmez.",
+    "minimum": "En az {amount}"
   },
   "publish": {
     "title": "Yayınlama",
@@ -259,7 +262,7 @@
     "gone": "Bu bilet veya koltuk artık müsait değil. Başka birini seç.",
     "failed": "Bilgileri kontrol edip tekrar dene.",
     "codes": "İndirim kodları",
-    "codesHint": "Bu etkinliğin tüm biletleri için bir indirim yüzdesi belirle. Alıcılar paylaştığın kodu ödemeden önce uygular. Kod, sen kapatana kadar kullanılabilir.",
+    "codesHint": "Bu etkinliğin indirime uygun biletleri için bir indirim yüzdesi belirle. Alıcılar paylaştığın kodu ödemeden önce uygular. Kod, sen kapatana kadar kullanılabilir. İndirim kodları destekçi biletlerinde geçerli değildir.",
     "code": "Kod (3–32 harf, rakam, tire veya alt çizgi)",
     "percent": "İndirim (%)",
     "create": "Kod oluştur",

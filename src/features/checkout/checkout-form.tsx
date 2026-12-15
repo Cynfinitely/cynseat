@@ -24,6 +24,8 @@ type Values = { email: string; name: string };
 export function CheckoutForm({
   eventId,
   eventPath,
+  hasSupporter,
+  allowCode,
   appliedCode,
   discountPercent,
   submitLabel,
@@ -33,6 +35,8 @@ export function CheckoutForm({
   eventId: string;
   /** Where "change tickets" goes back to. */
   eventPath: string;
+  hasSupporter: boolean;
+  allowCode: boolean;
   appliedCode: string | null;
   discountPercent: number;
   submitLabel: string;
@@ -109,7 +113,8 @@ export function CheckoutForm({
           {...register("email")}
         />
       </Field>
-      {!paying && (
+      {hasSupporter && <p className="text-muted text-sm">{t("supportHint")}</p>}
+      {!paying && (allowCode || appliedCode) && (
         <fieldset className="border-line rounded-xl border p-4">
           <legend className="px-1 text-sm font-medium">{t("discount")}</legend>
           <div className="flex flex-wrap items-center gap-2">

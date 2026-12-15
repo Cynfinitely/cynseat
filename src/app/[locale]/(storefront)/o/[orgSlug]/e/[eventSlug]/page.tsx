@@ -266,6 +266,7 @@ export default async function EventPage({ params }: Props) {
                 options={onSale.map((type) => ({
                   id: type.id,
                   name: type.name,
+                  supporter: type.supporter,
                   priceAmount: type.priceAmount,
                   // Never offer more than are left, when stock is low enough to be shown.
                   max: Math.min(type.maxPerOrder, type.remaining ?? type.maxPerOrder),

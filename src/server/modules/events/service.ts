@@ -271,7 +271,8 @@ export async function removeEventCover(
 
 function ticketTypeValues(event: repo.EventRow, input: TicketTypeInput) {
   const priceAmount = parseMoneyInput(input.price, event.currency);
-  if (priceAmount === null) throw invalid("invalid_price", { price: "invalid_price" });
+  if (priceAmount === null || (input.supporter && priceAmount === 0))
+    throw invalid("invalid_price", { price: "invalid_price" });
   const salesStartAt = optionalInstant(input.salesStartAt, event.timezone, "salesStartAt");
   const salesEndAt = optionalInstant(input.salesEndAt, event.timezone, "salesEndAt");
   if (salesStartAt && salesEndAt && salesEndAt <= salesStartAt) {
@@ -282,6 +283,7 @@ function ticketTypeValues(event: repo.EventRow, input: TicketTypeInput) {
     description: input.description ?? null,
     ageGroup: input.ageGroup ?? null,
     priceAmount,
+    supporter: input.supporter ?? false,
     capacity: input.capacity,
     salesStartAt,
     salesEndAt,

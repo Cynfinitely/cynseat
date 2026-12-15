@@ -75,6 +75,7 @@ export const holdItems = pgTable(
     holdId: uuid("hold_id").notNull(),
     ticketTypeId: uuid("ticket_type_id").notNull(),
     eventId: uuid("event_id").notNull(),
+    supporterAmount: integer("supporter_amount"),
     quantity: integer("quantity").notNull(),
   },
   (table) => [

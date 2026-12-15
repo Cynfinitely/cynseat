@@ -116,7 +116,10 @@
     "ageGroup": "Alennuksen ikäryhmä",
     "ageGroupHint": "Lisää ikäalennukselle oma lipputyyppi alennetulla hinnalla ja ilmoita ikäryhmä, esimerkiksi ”7–15-vuotiaat” tai ”65+”.",
     "manageSeating": "Hallitse paikkojen hintoja",
-    "seatedSold": "Numeroitu paikka · myyty {sold}"
+    "seatedSold": "Numeroitu paikka · myyty {sold}",
+    "supporter": "Tukilippu",
+    "supportHint": "Aseta nollaa suurempi vähimmäishinta. Ostaja voi maksaa enemmän lippua kohden. Alennuskoodit eivät koske tukilippuja.",
+    "minimum": "Vähintään {amount}"
   },
   "publish": {
     "title": "Julkaisu",
@@ -259,7 +262,7 @@
     "gone": "Lippu tai paikka ei ole enää saatavilla. Valitse toinen.",
     "failed": "Tarkista tiedot ja yritä uudelleen.",
     "codes": "Alennuskoodit",
-    "codesHint": "Valitse prosenttialennus tapahtuman kaikille lipuille. Jaa koodi ostajille, jotka voivat käyttää sitä ennen maksua. Koodi toimii, kunnes poistat sen käytöstä.",
+    "codesHint": "Valitse prosenttialennus tapahtuman alennukseen oikeuttaville lipuille. Jaa koodi ostajille, jotka voivat käyttää sitä ennen maksua. Koodi toimii, kunnes poistat sen käytöstä. Alennuskoodit eivät koske tukilippuja.",
     "code": "Koodi (3–32 kirjainta, numeroa, yhdys- tai alaviivaa)",
     "percent": "Alennus (%)",
     "create": "Luo koodi",

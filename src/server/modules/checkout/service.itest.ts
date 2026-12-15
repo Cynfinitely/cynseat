@@ -162,6 +162,33 @@ describe("checkout", () => {
       paymentProvider: "none",
     });
   });
+  it("protects supporter minimums and keeps the chosen amount through discounts and retries", async () => {
+    const { app, event } = await setup();
+    const who = buyer();
+    const reserve = (supporterAmount: number) =>
+      setCart(app, who, event.id, [
+        { ticketTypeId: event.ticketTypeId, quantity: 2, supporterAmount },
+      ]);
+    await expect(reserve(3000)).rejects.toMatchObject({ reason: "invalid_support" });
+    await app.db
+      .update(ticketTypes)
+      .set({ supporter: true })
+      .where(eq(ticketTypes.id, event.ticketTypeId));
+    await expect(reserve(1249)).rejects.toMatchObject({ reason: "invalid_support" });
+    expect((await reserve(1250))?.totalAmount).toBe(2500);
+    expect((await reserve(3000))?.totalAmount).toBe(6000);
+    await app.db.insert(eventDiscounts).values({ eventId: event.id, code: "TEST", percent: 100 });
+    await applyCartCode(app, who, event.id, "TEST");
+    const input = {
+      eventId: event.id,
+      name: "Buyer",
+      email: "test@example.com",
+      locale: "en" as const,
+    };
+    const result = await startCheckout(app, who, input);
+    expect((await startCheckout(app, who, input)).orderId).toBe(result.orderId);
+    expect((await orderRow(result.orderId)).totalAmount).toBe(6000);
+  });
   describe("free orders", () => {
     it("are completed at once, with tickets and one confirmation email", async () => {
       const { app, event } = await setup({ price: "0" });

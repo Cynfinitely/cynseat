@@ -116,7 +116,10 @@
     "ageGroup": "Discount age group",
     "ageGroupHint": "For an age discount, add a ticket type at the reduced price and enter who qualifies, for example “Ages 7–15” or “65+”.",
     "manageSeating": "Manage seat prices",
-    "seatedSold": "Assigned seating · {sold} sold"
+    "seatedSold": "Assigned seating · {sold} sold",
+    "supporter": "Supporter ticket",
+    "supportHint": "Set a positive price. Buyers can pay more per ticket. Discount codes exclude supporter tickets.",
+    "minimum": "Minimum {amount}"
   },
   "publish": {
     "title": "Publishing",
@@ -259,7 +262,7 @@
     "gone": "This ticket or seat is unavailable. Choose another.",
     "failed": "Please check the details and try again.",
     "codes": "Discount codes",
-    "codesHint": "Choose a percentage for all tickets in this event. Share the code with buyers to apply before payment. Each code can be used until you disable it.",
+    "codesHint": "Choose a percentage for eligible tickets in this event. Share the code with buyers to apply before payment. Each code can be used until you disable it. Discount codes apply only to standard tickets.",
     "code": "Code (3–32 letters, numbers, dashes or underscores)",
     "percent": "Discount (%)",
     "create": "Create code",

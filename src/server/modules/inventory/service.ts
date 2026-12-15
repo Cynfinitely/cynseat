@@ -1,5 +1,5 @@
 import { discountedUnit } from "@/domain/orders/offers";
-import { activeDiscount } from "../checkout/discounts";
+import { activeDiscount, cartUnitPrice } from "../checkout/discounts";
 import { findOrderByHold } from "../checkout/repo";
 import { ticketLabel } from "@/domain/events/ticket-label";
 import { CART_HOLD_SECONDS } from "../../../domain/orders/types";
@@ -15,7 +15,7 @@ type Deps = { db: Db; clock: Clock };
 /** Whoever is shopping: a browser session, signed in or not. */
 export type Buyer = { sessionId: string; userId: string | null };
 
-export type CartLineInput = { ticketTypeId: string; quantity: number };
+export type CartLineInput = { supporterAmount?: number; ticketTypeId: string; quantity: number };
 
 export type CartSeat = {
   seatId: string;
@@ -35,7 +35,13 @@ export type Cart = {
   expiresAt: Date;
   phase: "cart" | "checkout";
   currency: string;
-  lines: { ticketTypeId: string; name: string; quantity: number; unitPriceAmount: number }[];
+  lines: {
+    supporter: boolean;
+    ticketTypeId: string;
+    name: string;
+    quantity: number;
+    unitPriceAmount: number;
+  }[];
   /** Reserved seats, each with the ticket type chosen for it. */
   seats: CartSeat[];
   totalAmount: number;
@@ -92,9 +98,12 @@ async function cartOf(tx: DbOrTx, hold: repo.HoldRow, currency: string): Promise
     const type = types.find((candidate) => candidate.id === item.ticketTypeId)!;
     return {
       ticketTypeId: item.ticketTypeId,
+      supporter: type.supporter,
       name: ticketLabel(type.name, type.ageGroup),
       quantity: item.quantity,
-      unitPriceAmount: discountedUnit(type.priceAmount, percent),
+      unitPriceAmount:
+        item.supporterAmount ??
+        (type.supporter ? type.priceAmount : discountedUnit(type.priceAmount, percent)),
     };
   });
   return {
@@ -176,12 +185,15 @@ export async function setCart(
     const ids = [...new Set([...wanted.keys(), ...current.keys()])].sort();
 
     for (const ticketTypeId of ids) {
+      const supporterAmount =
+        lines.find((line) => line.ticketTypeId === ticketTypeId)?.supporterAmount ?? null;
       const quantity = wanted.get(ticketTypeId) ?? 0;
       const delta = quantity - (current.get(ticketTypeId) ?? 0);
       if (quantity > 0) {
         const type = types.find((candidate) => candidate.id === ticketTypeId);
         // Unknown ids and ids from another event are indistinguishable from sold out.
         if (!type) throw conflict("sold_out", { [ticketTypeId]: "sold_out" });
+        cartUnitPrice(type.priceAmount, type.supporter, supporterAmount, 0);
         if (type.maxPerOrder !== null && quantity > type.maxPerOrder) {
           throw conflict("too_many_tickets", { max: String(type.maxPerOrder) });
         }
@@ -192,8 +204,14 @@ export async function setCart(
       } else if (delta < 0) {
         await repo.unreserve(tx, { ticketTypeId, quantity: -delta });
       }
-      if (delta !== 0)
-        await repo.setHoldItem(tx, { holdId: hold.id, eventId, ticketTypeId, quantity });
+      if (quantity > 0 || delta !== 0)
+        await repo.setHoldItem(tx, {
+          holdId: hold.id,
+          eventId,
+          ticketTypeId,
+          quantity,
+          supporterAmount,
+        });
     }
 
     // Seats after ticket types, as in every other transaction.
@@ -232,7 +250,10 @@ export async function setCart(
       return null;
     }
     await repo.markHold(tx, hold.id, { updatedAt: now });
-    return cartOf(tx, hold, event.currency);
+    const cart = await cartOf(tx, hold, event.currency);
+    if (cart.totalAmount > 99999999 && cart.lines.some((line) => line.supporter))
+      throw conflict("invalid_support");
+    return cart;
   });
 }
 

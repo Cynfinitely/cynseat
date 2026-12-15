@@ -7,6 +7,7 @@ export const cartSchema = z.object({
     .array(
       z.object({
         ticketTypeId: z.uuid(),
+        supporterAmount: z.number().int().positive().max(99999999).optional(),
         quantity: z.number().int().min(0).max(50),
       }),
     )

@@ -26,6 +26,8 @@ export async function findHoldLines(db: DbOrTx, holdId: string) {
       ticketTypeId: ticketTypes.id,
       name: ticketTypes.name,
       ageGroup: ticketTypes.ageGroup,
+      supporter: ticketTypes.supporter,
+      supporterAmount: holdItems.supporterAmount,
       unitPriceAmount: ticketTypes.priceAmount,
       quantity: holdItems.quantity,
     })

@@ -162,6 +162,7 @@ export const ticketTypes = pgTable(
     description: text("description"),
     ageGroup: text("age_group"),
     /** Minor units of the event's currency. */
+    supporter: boolean("supporter").notNull().default(false),
     priceAmount: integer("price_amount").notNull(),
     /** General admission only; seated types are limited by their seats. */
     capacity: integer("capacity"),
