@@ -25,6 +25,7 @@ export type EmailTemplate =
       data: {
         name: string;
         event: string;
+        description?: string;
         when: string;
         reference: string;
         tickets: string;
@@ -34,7 +35,7 @@ export type EmailTemplate =
     }
   | {
       template: "orderLink";
-      data: { event: string; reference: string; url: string };
+      data: { event: string; description?: string; reference: string; url: string };
     }
   | {
       template: "orderRefunded";
@@ -63,6 +64,7 @@ export function renderEmail(locale: EmailLocale, email: EmailTemplate): Rendered
   const heading = interpolate(strings.heading, values);
   const { url } = email.data;
 
+  const description = "description" in email.data ? email.data.description?.trim() : undefined;
   const text = [
     heading,
     "",
@@ -70,6 +72,7 @@ export function renderEmail(locale: EmailLocale, email: EmailTemplate): Rendered
     "",
     `${strings.action}: ${url}`,
     "",
+    ...(description ? [catalog.layout.eventDescription, description, ""] : []),
     catalog.layout.footer,
   ].join("\n");
 
@@ -85,6 +88,12 @@ export function renderEmail(locale: EmailLocale, email: EmailTemplate): Rendered
       <p style="margin:24px 0"><a ses:no-track href="${escapeHtml(url)}" style="display:inline-block;background:#9333ea;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:6px">${escapeHtml(strings.action)}</a></p>
       <p style="margin:0 0 4px;font-size:13px;color:#6b7280">${escapeHtml(catalog.layout.linkHelp)}</p>
       <p style="margin:0 0 24px;font-size:13px;word-break:break-all"><a ses:no-track href="${escapeHtml(url)}" style="color:#7e22ce">${escapeHtml(url)}</a></p>
+      ${
+        description
+          ? `<h2 style="margin:0 0 8px;font-size:16px;color:#111827">${escapeHtml(catalog.layout.eventDescription)}</h2>
+      <p style="margin:0 0 24px;line-height:1.6;overflow-wrap:anywhere">${escapeHtml(description).replace(/\r\n?|\n/g, "<br>")}</p>`
+          : ""
+      }
       <p style="margin:0;font-size:12px;color:#6b7280">${escapeHtml(catalog.layout.footer)}</p>
     </div>
   </body>
