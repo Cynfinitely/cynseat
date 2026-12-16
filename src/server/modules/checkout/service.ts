@@ -157,6 +157,7 @@ async function fulfill(
         ...(order.passKind ? { pass: items[0]?.description ?? "" } : {}),
         name: order.buyerName,
         event: translation?.title ?? "",
+        description: translation?.description ?? "",
         when: event
           ? new Intl.DateTimeFormat(locale, {
               dateStyle: "full",
@@ -646,6 +647,9 @@ export async function sendOrderLinks(
   for (const order of await repo.findPaidOrdersByEmail(deps.db, email, 10)) {
     const event = await repo.findOrderEvent(deps.db, order.eventId);
     const emailLocale = toEmailLocale(locale);
+    const translation = event
+      ? pickTranslation(event.translations, emailLocale, event.event.defaultLocale)
+      : undefined;
     await enqueueEmail(
       deps.db,
       deps.clock,
@@ -655,10 +659,8 @@ export async function sendOrderLinks(
         locale: emailLocale,
         template: "orderLink",
         data: {
-          event:
-            (event &&
-              pickTranslation(event.translations, emailLocale, event.event.defaultLocale)?.title) ??
-            "",
+          event: translation?.title ?? "",
+          description: translation?.description ?? "",
           reference: order.publicId,
           url: orderUrl(deps, emailLocale, orderAccessToken(deps.signingSecret, order.id)),
         },

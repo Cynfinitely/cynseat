@@ -48,6 +48,30 @@ const samples: EmailTemplate[] = [
 
 describe("renderEmail", () => {
   for (const locale of emailLocales) {
+    for (const template of ["orderConfirmation", "eventPass", "orderLink"] as const) {
+      it(`${template} keeps the complete description below the ticket link in ${locale}`, () => {
+        const description = "Kapı açılışı & giriş\n\n" + "a".repeat(3000) + "\n<b>Son</b>";
+        const data = {
+          name: "Aino",
+          event: "Konser",
+          when: "17:00",
+          reference: "K7QM2XWP",
+          tickets: "1",
+          pass: "Görevli",
+          url: "https://x.test/orders/t",
+          description,
+        };
+        const { html, text } = renderEmail(locale, { template, data });
+        expect(text).toContain(description);
+        expect(html).toContain(
+          "Kapı açılışı &amp; giriş<br><br>" + "a".repeat(3000) + "<br>&lt;b&gt;Son&lt;/b&gt;",
+        );
+        expect(html.indexOf("Kapı")).toBeGreaterThan(html.indexOf(data.url));
+        expect(
+          renderEmail(locale, { template, data: { ...data, description: "  " } }).html,
+        ).not.toContain("<h2");
+      });
+    }
     for (const sample of samples) {
       it(`${sample.template} renders in ${locale} with no unfilled placeholders`, () => {
         const email = renderEmail(locale, sample);

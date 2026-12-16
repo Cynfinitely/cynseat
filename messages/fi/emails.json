@@ -1,5 +1,6 @@
 {
   "layout": {
+    "eventDescription": "Tapahtuman kuvaus",
     "footer": "Saat tämän viestin, koska CynSeat-tililläsi on tapahtunut jotain. Jos et tunnista tätä, voit jättää viestin huomiotta.",
     "linkHelp": "Jos painike ei toimi, kopioi tämä linkki selaimeesi:"
   },

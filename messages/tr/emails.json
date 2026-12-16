@@ -1,5 +1,6 @@
 {
   "layout": {
+    "eventDescription": "Etkinlik açıklaması",
     "footer": "Bu e-postayı CynSeat hesabınızdaki bir işlem nedeniyle alıyorsunuz. Bu işlemi siz yapmadıysanız e-postayı yok sayabilirsiniz.",
     "linkHelp": "Düğme çalışmıyorsa bu bağlantıyı tarayıcınıza kopyalayın:"
   },
