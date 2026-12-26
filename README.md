@@ -1,8 +1,10 @@
 # CynSeat
 
-Free ticketing for NGOs and event organizers. Organizations register, create events at new or existing venues, and sell tickets; buyers get QR-coded tickets by email.
+[CynSeat](https://cynseat.com) helps NGOs and community organizers publish events, sell tickets and check guests in. The public storefront includes paid events such as the Ertuğrul Erkişi concert in Vantaa.
 
-> **Status: first version complete on the `rebuild` branch, not yet deployed.** Accounts; organizations with roles (admin, member, door staff), invitations and platform approval; a shared venue directory with moderation; multilingual events with ticket types and posters; general-admission and reserved-seat sales (seat-map editor, seat picker, reservations, checkout, QR tickets on the page, by email and as PDF); each organization's own Stripe account; refunds, including automatic refunds on cancellation; door check-in; attendee exports; buyer accounts; data retention. The Stripe integration is written and unit-tested but has not yet been run against Stripe itself; by default payments use a built-in test gateway.
+Organizers can draw seating plans, price sections, set age-group fares and issue discount codes. Supporter tickets let buyers choose how much to contribute above a minimum. Guests receive QR tickets by email, and volunteers can use named crew passes. The booking flow supports English, Finnish and Turkish.
+
+Local development defaults to a test payment gateway. See the payment settings below for Stripe options.
 
 ## Tech stack
 
